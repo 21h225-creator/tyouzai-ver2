@@ -795,6 +795,8 @@ button, input, select, textarea { font-family: inherit; }
 
 <api-shim></api-shim>
 <script>
+const STORAGE_KEY = "chozaigaku_quiz_state_v1";
+
 const FILES = [
   "2025過去問完全準拠(34問)",
   "2026予想問題集第1弾(34問)",
@@ -816,8 +818,8 @@ const CATS = [
 // Compact 302-question database: [id, fileIdx, catIdx, question, optionsArrayOrNullForOX, correctIndicesArray, explanation]
 const RAW_QS = [
   // === FILE 0: 2025過去問完全準拠 (34問) ===
-  [1,0,0,`薬剤師法第1条の条文「薬剤師は、調剤、医薬品の供給その他【　】をつかさどることによって、公衆衛生の向上及び増進に寄与し、もって国民の健康な生活を確保するものとする。」に入る語句はどれか。1つ選べ。`,[`医薬品管理`,`地域医療`,`薬事衛生`,`医薬品開発`,`医薬品適正使用`],[2],`薬剤師法第1条には「調剤、医薬品の供給その他薬事衛生をつかさどることによって…」と規定されています。`],
-  [2,0,0,`WHOによるファーマシューティカルケアの定義「薬剤師の活動の中心に【　】を据える行動哲学である。」に入る語句はどれか。1つ選べ。`,[`国民医療の経済性`,`国際保健への貢献`,`患者の利益`,`無報酬での奉仕`,`薬剤師の権利`],[2],`WHOの定義では、薬剤師活動の中心に「患者の利益（Patient Outcome）」を据える行動哲学と定められています。`],
+  [1,0,0,`薬剤師法第1条の条文「薬剤師は、調剤、医薬品の供給その他【 】をつかさどることによって、公衆衛生の向上及び増進に寄与し、もって国民の健康な生活を確保するものとする。」に入る語句はどれか。1つ選べ。`,[`医薬品管理`,`地域医療`,`薬事衛生`,`医薬品開発`,`医薬品適正使用`],[2],`薬剤師法第1条には「調剤、医薬品の供給その他薬事衛生をつかさどることによって…」と規定されています。`],
+  [2,0,0,`WHOによるファーマシューティカルケアの定義「薬剤師の活動の中心に【 】を据える行動哲学である。」に入る語句はどれか。1つ選べ。`,[`国民医療の経済性`,`国際保健への貢献`,`患者の利益`,`無報酬での奉仕`,`薬剤師の権利`],[2],`WHOの定義では、薬剤師活動の中心に「患者の利益（Patient Outcome）」を据える行動哲学と定められています。`],
   [3,0,0,`医療チームにおける各職種の職務内容のうち、正しいものはどれか。1つ選べ。`,[`臨床工学技士は心電図・超音波等の生理機能検査を行う`,`理学療法士は手芸や工作等の日常的作業で動作回復を図る`,`作業療法士は手芸・工作等の作業を行わせ社会的適応能力の回復を図る`,`診療放射線技師は人工呼吸器や血液浄化装置の操作・保守点検を行う`,`臨床検査技師は温熱や電気刺激等の物理療法を行う`],[2],`作業療法士（OT）は手芸・工作等の作業で社会的適応能力の回復を図ります。生理機能検査は臨床検査技師、生命維持管理装置は臨床工学技士、物理療法は理学療法士です。`],
   [4,0,0,`医療チームおよび多職種協働（チーム医療）に関する記述のうち、適切なものはどれか。1つ選べ。`,[`治療方針は医師の意見を絶対最優先とし他職種は参考に留める`,`多職種間で円滑に情報共有し、合意形成に基づいた意思決定を行う`,`カンファレンスでは各職種専門の難解な用語を積極的に使用する`,`クリニカルパスは職種ごとに独立作成し共有しない`,`チーム医療スタッフは国家資格を有する医療従事者のみに限られる`],[1],`多職種間で情報共有し合意形成に基づく意思決定を行うのが原則です。患者や家族、介護福祉士等も構成員に含まれます。`],
   [5,0,3,`45歳男性。アトルバスタチン錠10mg服用3週間後、全身倦怠感と赤褐色尿が出現。横紋筋融解症が疑われた際、最も留意すべき血液検査項目はどれか。2つ選べ。`,[`クレアチンキナーゼ（CK）`,`直接ビリルビン`,`LDL-C`,`プロラクチン`,`ミオグロビン`],[0,4],`スタチン系による横紋筋融解症では骨格筋融解により血清CK値上昇および血中・尿中ミオグロビン増加（赤褐色尿）を認めます。`],
@@ -1169,6 +1171,11 @@ function showMsg(text, isError) {
 
 async function persistState() {
   try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {
+    console.warn("localStorage save warning:", e);
+  }
+  try {
     if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === "function") {
       await window.notebookAppApi.setAppState(appState);
     }
@@ -1291,10 +1298,9 @@ function startMode(mode) {
     list = shuffleArray(list);
     label = `弱点克服モード（${list.length}問）`;
   } else if (mode === "priority20") {
-    // Weighted sampling based on category accuracy (unassessed categories get high priority weight)
     const weights = CATS.map(function(_, cid) {
       const cs = appState.catStats[String(cid)];
-      if (!cs || cs.attempts === 0) return 0.75; // Unassessed category priority
+      if (!cs || cs.attempts === 0) return 0.75;
       const acc = cs.correct / cs.attempts;
       return Math.max(0.1, 1.1 - acc);
     });
@@ -1722,7 +1728,6 @@ function renderHistoryChart() {
   const y80 = padT + plotH * 0.2;
 
   let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="190" role="img" aria-label="学習履歴正答率推移グラフ">`;
-  // Target range >= 80%
   svg += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${(y80 - padT).toFixed(1)}" fill="var(--tertiary)" fill-opacity="0.10" />`;
   [0, 50, 80, 100].forEach(function(val) {
     const y = padT + plotH - (val / 100) * plotH;
@@ -1790,21 +1795,34 @@ function renderWrongList() {
 
 function exportBackup() {
   const jsonStr = JSON.stringify(appState, null, 2);
-  const fname = `chozaigaku_backup_${new Date().toISOString().slice(0, 10)}.txt`;
+  const fname = `chozaigaku_backup_${new Date().toISOString().slice(0, 10)}.json`;
   if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === "function") {
     window.notebookAppApi.triggerFileDownload({
       content: jsonStr,
-      contentType: "text/plain",
+      contentType: "application/json",
       encoding: "UTF-8",
       filename: fname
     });
     showMsg("バックアップファイルをダウンロードしました。", false);
   } else {
-    const box = document.getElementById("import-box");
-    const area = document.getElementById("import-json-input");
-    if (box) box.style.display = "block";
-    if (area) area.value = jsonStr;
-    showMsg("テキストボックスにバックアップJSONを出力しました。", false);
+    try {
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showMsg("バックアップファイルをダウンロードしました。", false);
+    } catch (e) {
+      const box = document.getElementById("import-box");
+      const area = document.getElementById("import-json-input");
+      if (box) box.style.display = "block";
+      if (area) area.value = jsonStr;
+      showMsg("テキストボックスにバックアップJSONを出力しました。", false);
+    }
   }
 }
 
@@ -1874,21 +1892,43 @@ async function resetAllData(btn) {
 }
 
 async function initApp() {
+  let loaded = false;
   try {
     if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === "function") {
       const saved = await window.notebookAppApi.getAppState();
-      if (saved && typeof saved === "object") {
+      if (saved && typeof saved === "object" && saved.qStats) {
         appState = {
           history: Array.isArray(saved.history) ? saved.history : [],
           qStats: saved.qStats || {},
           catStats: saved.catStats || {},
           fileStats: saved.fileStats || {}
         };
+        loaded = true;
       }
     }
   } catch (err) {
     console.warn("Load state warning:", err);
   }
+
+  if (!loaded) {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          appState = {
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            qStats: parsed.qStats || {},
+            catStats: parsed.catStats || {},
+            fileStats: parsed.fileStats || {}
+          };
+        }
+      }
+    } catch (e) {
+      console.warn("localStorage load warning:", e);
+    }
+  }
+
   renderFilterChips();
   renderHomeKPIs();
   if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === "function") {
