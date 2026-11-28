@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="vitals">
+<title>調剤学 予想問題演習 302問</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Figtree:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+  --primary: #0f7c8a;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: #0f7c8a;
+  --font-headline: 'Noto Sans JP', 'Figtree', sans-serif;
+  --font-body: 'Noto Sans JP', 'Atkinson Hyperlegible', sans-serif;
+  --font-label: 'Figtree', 'Noto Sans JP', sans-serif;
+  --display-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem);
+  --headline-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+  --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+.app-shell {
+  border-top: var(--top-bar);
+  min-height: 100vh;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  padding-bottom: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.app-shell * { min-width: 0; }
+
+.top-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-xs);
+}
+.app-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+.app-lede {
+  margin: var(--space-xs) 0 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xs);
+}
+.nav-tab {
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.nav-tab[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.nav-tab:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.view-panel { display: none; flex-direction: column; gap: var(--space-md); }
+.view-panel.active { display: flex; }
+
+.card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  box-shadow: var(--card-lift);
+}
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+.status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+.kpi-val {
+  font-family: var(--font-label);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin-top: var(--space-xs);
+}
+.kpi-sub {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  margin-top: 2px;
+}
+
+.section-heading {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 800;
+  color: var(--on-surface);
+}
+.section-sub {
+  margin: 0 0 var(--space-md);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.mode-btn {
+  min-height: 76px;
+  padding: var(--space-md);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  background: var(--background);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.mode-btn:hover { background: var(--surface-container-low); }
+.mode-btn:active { transform: scale(0.99); }
+.mode-btn.weak { border-left-color: var(--error); }
+.mode-btn.priority { border-left-color: var(--warning); }
+.mode-btn.full { grid-column: 1 / -1; }
+.mode-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--on-surface);
+}
+.mode-desc {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  line-height: 1.35;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.filter-chip {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded-full);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro), color var(--dur-micro);
+}
+.filter-chip[aria-pressed="true"] {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+}
+.card-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+.card-head-row .section-heading {
+  margin-bottom: 0;
+}
+.filter-toolbar {
+  display: inline-flex;
+  gap: var(--space-xs);
+}
+.btn-mini {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.btn-mini:hover { background: var(--surface-container); }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.btn {
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex: 1 1 auto;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover { background: var(--on-primary-container); }
+.btn-secondary {
+  background: var(--background);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover { background: var(--surface-container-low); }
+.btn-danger {
+  background: var(--background);
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: 2px 10px;
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip[data-status="ok"] {
+  background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+  color: var(--secondary);
+}
+.chip[data-status="alert"] {
+  background: color-mix(in srgb, var(--error) 12%, var(--background));
+  color: var(--error);
+}
+.chip[data-status="warn"] {
+  background: color-mix(in srgb, var(--warning) 14%, var(--background));
+  color: var(--on-surface);
+}
+
+/* Quiz View */
+.progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+.progress-track {
+  height: 10px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.quiz-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+.question-text {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-md);
+  white-space: pre-line;
+}
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.option-btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 0.875rem var(--space-md);
+  border: 1.5px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro), border-color var(--dur-micro);
+}
+.option-btn:hover:not(:disabled) {
+  background: var(--surface-container-low);
+  border-color: var(--primary);
+}
+.option-btn.selected {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+.option-btn.correct {
+  background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+  border-color: var(--tertiary);
+  color: var(--on-surface);
+}
+.option-btn.wrong {
+  background: color-mix(in srgb, var(--error) 10%, var(--background));
+  border-color: var(--error);
+  color: var(--on-surface);
+}
+.option-badge {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.option-btn.selected .option-badge { background: var(--primary); color: var(--on-primary); }
+.option-btn.correct .option-badge { background: var(--tertiary); color: var(--on-primary); }
+.option-btn.wrong .option-badge { background: var(--error); color: var(--on-error); }
+
+.feedback-box {
+  margin-top: var(--space-md);
+  display: none;
+}
+.feedback-box.visible { display: block; }
+.feedback-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  margin: 0 0 var(--space-xs);
+}
+.feedback-exp {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--on-surface);
+  white-space: pre-line;
+}
+
+.quiz-actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* Stats & Chart */
+.chart-box {
+  min-height: 200px;
+  width: 100%;
+  margin-top: var(--space-sm);
+}
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.bar-row:last-child { border-bottom: none; }
+.bar-label-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 600;
+  gap: var(--space-sm);
+}
+.bar-track {
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--rounded-full);
+}
+.bar-fill.ok { background: var(--tertiary); }
+.bar-fill.warn { background: var(--warning); }
+.bar-fill.alert { background: var(--error); }
+
+.wrong-item {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.wrong-item:last-child { border-bottom: none; }
+
+.inline-msg {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: none;
+}
+.inline-msg.visible { display: block; }
+.inline-msg.error {
+  background: color-mix(in srgb, var(--error) 12%, var(--background));
+  color: var(--error);
+}
+
+.input-label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.json-area {
+  width: 100%;
+  min-height: 92px;
+  padding: var(--space-sm);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  font-size: 0.8125rem;
+  color: var(--on-surface);
+  background: var(--background);
+}
+
+@media (max-width: 640px) {
+  .app-shell { padding: var(--space-sm); padding-bottom: 4rem; }
+  .mode-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+  .kpi-val { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-header">
+    <div>
+      <h1 class="app-title">調剤学 予想問題演習</h1>
+      <p class="app-lede">全302問収録・自動シャッフル＆弱点自動管理</p>
+    </div>
+    <span class="chip" id="header-badge">302問収録</span>
+  </header>
+
+  <nav class="nav-tabs" aria-label="メインナビゲーション">
+    <button type="button" class="nav-tab" id="tab-home" aria-selected="true" onclick="switchTab('home')">出題メニュー</button>
+    <button type="button" class="nav-tab" id="tab-quiz" aria-selected="false" onclick="switchTab('quiz')">演習画面</button>
+    <button type="button" class="nav-tab" id="tab-stats" aria-selected="false" onclick="switchTab('stats')">成績・データ</button>
+  </nav>
+
+  <div id="global-msg" class="inline-msg" role="status" aria-live="polite"></div>
+
+  <!-- HOME VIEW -->
+  <section id="view-home" class="view-panel active">
+    <div class="kpi-grid">
+      <div class="status-card">
+        <div class="kpi-label">累計正答率</div>
+        <div class="kpi-val" id="kpi-acc">--%</div>
+        <div class="kpi-sub" id="kpi-total">未演習</div>
+      </div>
+      <div class="status-card" data-status="alert">
+        <div class="kpi-label">弱点登録</div>
+        <div class="kpi-val" id="kpi-weak">0問</div>
+        <div class="kpi-sub">連続2回で解除</div>
+      </div>
+      <div class="status-card" data-status="ok">
+        <div class="kpi-label">習得済み</div>
+        <div class="kpi-val" id="kpi-mastered">0問</div>
+        <div class="kpi-sub">直近正解問題</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-heading">学習モード選択</h2>
+      <p class="section-sub">選択肢は毎回ランダムに並び替えられます。保留した問題は最後に再出題されます。</p>
+      <div class="mode-grid">
+        <button type="button" class="mode-btn full" onclick="startMode('all')">
+          <span class="mode-title">1. 全問モード（302問）</span>
+          <span class="mode-desc">収録された全302問をシャッフル順で網羅演習</span>
+        </button>
+        <button type="button" class="mode-btn" onclick="startMode('random20')">
+          <span class="mode-title">2. ランダム20問</span>
+          <span class="mode-desc">全範囲から20問を即時抽出</span>
+        </button>
+        <button type="button" class="mode-btn weak" onclick="startMode('weak')">
+          <span class="mode-title">3. 弱点克服モード</span>
+          <span class="mode-desc" id="weak-btn-desc">不正解を自動登録・連続2回正解で解除</span>
+        </button>
+        <button type="button" class="mode-btn priority full" onclick="startMode('priority20')">
+          <span class="mode-title">4. 苦手科目優先20問モード</span>
+          <span class="mode-desc">正答率の低い科目・未評価科目を重み付けして20問出題</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head-row">
+        <h2 class="section-heading">5. 元ファイル別（問題集別）選択</h2>
+        <div class="filter-toolbar">
+          <button type="button" class="btn-mini" onclick="setAllFileFilters(true)">全選択</button>
+          <button type="button" class="btn-mini" onclick="setAllFileFilters(false)">全解除</button>
+        </div>
+      </div>
+      <p class="section-sub">個別または複数選択可。選択した問題集から全問またはランダム20問を出題します。</p>
+      <div class="chip-row" id="file-filter-chips"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="startFiltered('file', false)">選択ファイル全問</button>
+        <button type="button" class="btn btn-secondary" onclick="startFiltered('file', true)">ランダム20問</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head-row">
+        <h2 class="section-heading">科目・分野別選択</h2>
+        <div class="filter-toolbar">
+          <button type="button" class="btn-mini" onclick="setAllCatFilters(true)">全選択</button>
+          <button type="button" class="btn-mini" onclick="setAllCatFilters(false)">全解除</button>
+        </div>
+      </div>
+      <p class="section-sub">特定の分野を集中的に対策します（個別・複数選択可）。</p>
+      <div class="chip-row" id="cat-filter-chips"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="startFiltered('cat', false)">選択分野全問</button>
+        <button type="button" class="btn btn-secondary" onclick="startFiltered('cat', true)">ランダム20問</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view-panel">
+    <div id="quiz-empty" class="status-card">
+      <h2 class="section-heading">演習が開始されていません</h2>
+      <p class="section-sub">出題メニューから学習モードまたは問題集を選択してください。</p>
+      <button type="button" class="btn btn-primary" onclick="switchTab('home')">メニューへ戻る</button>
+    </div>
+
+    <div id="quiz-active" style="display:none;">
+      <div class="card progress-wrap">
+        <div class="progress-meta">
+          <span id="quiz-mode-label">演習中</span>
+          <span id="quiz-progress-text">0 / 0問</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-bar"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="quiz-score-live">正解 0 / 解答 0</span>
+          <span id="quiz-defer-count">保留 0問</span>
+        </div>
+      </div>
+
+      <div class="card" id="question-card">
+        <div class="quiz-meta-row" id="q-badges"></div>
+        <p class="question-text" id="q-text"></p>
+        <div class="options-list" id="q-options"></div>
+
+        <div class="quiz-actions" id="pre-answer-actions">
+          <button type="button" class="btn btn-secondary" id="btn-defer" onclick="deferQuestion()">保留して後で解く</button>
+          <button type="button" class="btn btn-primary" id="btn-confirm-multi" style="display:none;" onclick="confirmMultiAnswer()">解答を確定</button>
+        </div>
+
+        <div class="status-card feedback-box" id="feedback-box">
+          <h3 class="feedback-title" id="feedback-title"></h3>
+          <p class="feedback-exp" id="feedback-exp"></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-next" onclick="nextQuestion()">次の問題へ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-summary" class="status-card" style="display:none;">
+      <h2 class="section-heading">演習セッション完了</h2>
+      <p class="kpi-val" id="summary-score">0 / 0問正解（0%）</p>
+      <p class="section-sub" id="summary-detail"></p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-retry-wrong" onclick="retrySessionWrong()">間違えた問題だけ復習</button>
+        <button type="button" class="btn btn-secondary" onclick="switchTab('home')">メニューへ戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS VIEW -->
+  <section id="view-stats" class="view-panel">
+    <div class="kpi-grid">
+      <div class="status-card">
+        <div class="kpi-label">累計正答率</div>
+        <div class="kpi-val" id="stats-kpi-acc">--%</div>
+        <div class="kpi-sub" id="stats-kpi-total">未演習</div>
+      </div>
+      <div class="status-card" data-status="alert">
+        <div class="kpi-label">弱点数</div>
+        <div class="kpi-val" id="stats-kpi-weak">0問</div>
+        <div class="kpi-sub">連続2回正解で解除</div>
+      </div>
+      <div class="status-card" data-status="ok">
+        <div class="kpi-label">完了回数</div>
+        <div class="kpi-val" id="stats-kpi-sessions">0回</div>
+        <div class="kpi-sub">演習セッション</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-heading">学習履歴の推移</h2>
+      <p class="section-sub">直近セッションごとの正答率（%）推移</p>
+      <div id="history-chart" class="chart-box"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-heading">元ファイル別（問題集別）正答率</h2>
+      <div id="file-stats-list"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-heading">科目・分野別正答率</h2>
+      <div id="cat-stats-list"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-heading">誤答・弱点問題リスト</h2>
+      <p class="section-sub">弱点登録中の問題や直近間違えた問題を確認・復習できます。</p>
+      <div class="btn-row" style="margin-top:0; margin-bottom:var(--space-md);">
+        <button type="button" class="btn btn-primary" id="btn-review-all-wrong" onclick="startWrongReview()">誤答・弱点をまとめて復習</button>
+      </div>
+      <div id="wrong-list"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-heading">データのバックアップ・復元</h2>
+      <p class="section-sub">学習履歴と弱点データをJSON形式で書き出し・読み込みできます。</p>
+      <div class="btn-row" style="margin-top:0;">
+        <button type="button" class="btn btn-primary" onclick="exportBackup()">JSONダウンロード</button>
+        <button type="button" class="btn btn-secondary" onclick="toggleImportBox()">JSON復元</button>
+        <button type="button" class="btn btn-danger" id="btn-reset-data" onclick="resetAllData(this)">履歴リセット</button>
+      </div>
+      <div id="import-box" style="display:none; margin-top:var(--space-md);">
+        <label class="input-label" for="import-json-input">バックアップJSONを貼り付け、またはファイル選択</label>
+        <input type="file" id="import-file-input" accept=".json,.txt,application/json,text/plain" onchange="handleImportFile(event)" style="margin-bottom:var(--space-sm); width:100%;">
+        <textarea id="import-json-input" class="json-area"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="importBackup()">このJSONで復元</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<api-shim></api-shim>
+<script>
+const FILES = [
+  "2025過去問完全準拠(34問)",
+  "2026予想問題集第1弾(34問)",
+  "用量用法100問",
+  "禁忌・副作用100問",
+  "講義スライド内問題集(34問)"
+];
+const CATS = [
+  "薬剤師法・チーム医療",
+  "処方箋監査・法規制",
+  "用法用量・服薬指導",
+  "禁忌・警告・副作用",
+  "動態・小児・高齢・TDM",
+  "注射・輸液・無菌調製",
+  "散剤水剤計算・調剤技術",
+  "薬局製剤・院内製剤・管理"
+];
+
+// Compact 302-question database: [id, fileIdx, catIdx, question, optionsArrayOrNullForOX, correctIndicesArray, explanation]
+const RAW_QS = [
+  // === FILE 0: 2025過去問完全準拠 (34問) ===
+  [1,0,0,`薬剤師法第1条の条文「薬剤師は、調剤、医薬品の供給その他【　】をつかさどることによって、公衆衛生の向上及び増進に寄与し、もって国民の健康な生活を確保するものとする。」に入る語句はどれか。1つ選べ。`,[`医薬品管理`,`地域医療`,`薬事衛生`,`医薬品開発`,`医薬品適正使用`],[2],`薬剤師法第1条には「調剤、医薬品の供給その他薬事衛生をつかさどることによって…」と規定されています。`],
+  [2,0,0,`WHOによるファーマシューティカルケアの定義「薬剤師の活動の中心に【　】を据える行動哲学である。」に入る語句はどれか。1つ選べ。`,[`国民医療の経済性`,`国際保健への貢献`,`患者の利益`,`無報酬での奉仕`,`薬剤師の権利`],[2],`WHOの定義では、薬剤師活動の中心に「患者の利益（Patient Outcome）」を据える行動哲学と定められています。`],
+  [3,0,0,`医療チームにおける各職種の職務内容のうち、正しいものはどれか。1つ選べ。`,[`臨床工学技士は心電図・超音波等の生理機能検査を行う`,`理学療法士は手芸や工作等の日常的作業で動作回復を図る`,`作業療法士は手芸・工作等の作業を行わせ社会的適応能力の回復を図る`,`診療放射線技師は人工呼吸器や血液浄化装置の操作・保守点検を行う`,`臨床検査技師は温熱や電気刺激等の物理療法を行う`],[2],`作業療法士（OT）は手芸・工作等の作業で社会的適応能力の回復を図ります。生理機能検査は臨床検査技師、生命維持管理装置は臨床工学技士、物理療法は理学療法士です。`],
+  [4,0,0,`医療チームおよび多職種協働（チーム医療）に関する記述のうち、適切なものはどれか。1つ選べ。`,[`治療方針は医師の意見を絶対最優先とし他職種は参考に留める`,`多職種間で円滑に情報共有し、合意形成に基づいた意思決定を行う`,`カンファレンスでは各職種専門の難解な用語を積極的に使用する`,`クリニカルパスは職種ごとに独立作成し共有しない`,`チーム医療スタッフは国家資格を有する医療従事者のみに限られる`],[1],`多職種間で情報共有し合意形成に基づく意思決定を行うのが原則です。患者や家族、介護福祉士等も構成員に含まれます。`],
+  [5,0,3,`45歳男性。アトルバスタチン錠10mg服用3週間後、全身倦怠感と赤褐色尿が出現。横紋筋融解症が疑われた際、最も留意すべき血液検査項目はどれか。2つ選べ。`,[`クレアチンキナーゼ（CK）`,`直接ビリルビン`,`LDL-C`,`プロラクチン`,`ミオグロビン`],[0,4],`スタチン系による横紋筋融解症では骨格筋融解により血清CK値上昇および血中・尿中ミオグロビン増加（赤褐色尿）を認めます。`],
+  [6,0,3,`69歳女性。関節リウマチで抗リウマチ薬服用中、発熱・乾性咳嗽・呼吸困難が出現し、胸部CTで広範なモザイク状すりガラス陰影が認められた。疑われる薬物副作用はどれか。1つ選べ。`,[`細菌性肺炎`,`間質性肺炎`,`肺気腫`,`肺結核`,`マイコプラズマ肺炎`],[1],`メトトレキサート等の抗リウマチ薬による薬剤性間質性肺炎では、発熱・乾性咳嗽・胸部CTでのすりガラス陰影が特徴的です。`],
+  [7,0,1,`ノルバスク錠5mg 45日分の処方箋で「使用期間欄：空白」「変更不可欄にレ印あり・保険医署名欄：空欄」「余白に『以下余白』や斜線なし」であった。疑義照会すべき項目をすべて選べ。`,[`処方薬特定に必要な3要素の不足`,`処方箋の使用期間の記載漏れ`,`余白の適切な記載（以下余白・斜線）の欠落`,`後発医薬品変更不可とする際の保険医署名の欠落`,`処方薬に対する傷病名の記載漏れ`],[1,2,3],`使用期間空白、余白処理欠落、変更不可チェック時の保険医署名・押印欠落はいずれも疑義照会対象です。傷病名記載義務はなく、ノルバスク錠5mgは3要素が揃っています。`],
+  [8,0,1,`保険薬局で麻薬処方箋を監査した際、処方医へ疑義照会しなければならない場合をすべて選べ。`,[`麻薬施用者欄に処方医の自筆署名はあるが押印がない場合`,`患者の住所の記載がない場合`,`処方医の医療施設名および所在地の記載がない場合`,`麻薬を施用する理由として傷病名が記載されていない場合`,`処方医の麻薬施用者免許番号が記載されていない場合`],[1,2,4],`麻薬処方箋には患者住所、施設名・所在地、麻薬施用者免許番号が法的に必須です。自筆署名があれば押印不要、傷病名記載も不要です。`],
+  [9,0,2,`医薬品の用量・用法および服用タイミングの組み合わせのうち、適切なものを2つ選べ。`,[`アダラートCR錠20mg：1日3回朝・昼・夕食後`,`マイスリー錠5mg：1日1回就寝直前`,`プレドニン錠5mgを分割投与する場合、夕食後分を最も多くする`,`ラシックス錠40mg：1日1回朝食後`,`テオドール徐放錠200mg：1日3回毎食後`],[1,3],`マイスリー（ゾルピデム）は超短時間型のため就寝直前、ラシックス（フロセミド）は夜間頻尿防止のため朝食後です。アダラートCRは1日1回朝食後、プレドニンは朝多め、テオドールは夕食後等です。`],
+  [10,0,2,`「朝起きたらすぐにコップ1杯（約180mL）の水で服用。服用後少なくとも30分は横にならず、水以外の飲食や他剤も避け、噛み砕いたり溶かしたりしない」に合致する薬剤はどれか。1つ選べ。`,[`ベイスン錠（ボグリボース）`,`タシグナカプセル（ニロチニブ）`,`フォサマック錠（アレンドロン酸ナトリウム）`,`アリセプト錠（ドネペジル）`,`アクトス錠（ピオグリタゾン）`],[2],`ビスホスホネート製剤であるアレンドロン酸ナトリウム（フォサマック錠）の標準的な服薬指導です。`],
+  [11,0,2,`アレンドロン酸ナトリウム服用時の注意事項とその理由に関する記述のうち、誤っているものはどれか。1つ選べ。`,[`食物やミネラルウォーター（Ca、Mg等）と同時に服用すると難溶性キレートを形成し吸収が低下する`,`朝起きて多くの水を飲むと胆汁が分泌され、薬物の消化管吸収量が増加するため多めの水で服用する`,`咽喉頭および食道粘膜に局所刺激性を催すことがあるため注意が必要である`,`服用後少なくとも30分横にならないことで食道内での薬剤滞留を防ぎ食道潰瘍を予防する`,`口腔内で溶かしたり噛み砕いたりすると口腔咽頭部に潰瘍を起こすおそれがある`],[1],`多めの水（約180mL）で服用する理由は、胆汁分泌ではなく錠剤を速やかに胃へ流し込み食道粘膜への付着・潰瘍を防ぐためです。`],
+  [12,0,3,`医薬品と添付文書の【警告】欄の記載事項の組み合わせのうち、誤っているものを2つ選べ。`,[`イレッサ錠：劇症肝炎等の重篤な肝障害が起こるので観察を十分に行う`,`アンカロン錠：血漿消失半減期は19〜53日と極めて長く休薬後も副作用が持続するおそれがある`,`レベトールカプセル：催奇形性が報告されているので妊婦等には投与しない`,`高カロリー輸液：ビタミンB1を併用せずに施行すると重篤なアシドーシスが発現するおそれがある`,`高カロリー輸液：ビタミンB6を併用せずに施行すると重篤なアシドーシスが発現するおそれがある`],[0,4],`イレッサ（ゲフィチニブ）の最重要警告は「急性肺障害・間質性肺炎」です。また高カロリー輸液時の乳酸アシドーシス防止に必要なのはビタミンB1（チアミン）でありB6ではありません。`],
+  [13,0,3,`前立腺肥大症（排尿困難あり）と気管支喘息（アスピリン喘息ではない）を併発している患者に対し、投与が【禁忌】となる薬剤をすべて選べ。`,[`禁忌となる薬剤は存在しない`,`PL配合顆粒（抗コリン作用により前立腺肥大症の排尿困難を悪化）`,`アーチスト錠（非選択的β遮断作用により気管支喘息発作を誘発）`,`アクトス錠（気管支喘息に対して禁忌）`,`バイアスピリン錠（アスピリン喘息でない喘息に対して禁忌）`],[1,2],`PL配合顆粒はプロメタジンの抗コリン作用で前立腺肥大症に禁忌、アーチスト（カルベジロール）は非選択的β遮断薬のため気管支喘息に禁忌です。`],
+  [14,0,3,`医薬品と起こりうる重大な副作用の組み合わせのうち、合っているものを2つ選べ。`,[`アダリムマブ：劇症肝炎`,`アミオダロン：脂質代謝障害`,`オランザピン：横紋筋融解症`,`ピタバスタチン：高血糖、糖尿病性ケトアシドーシス`,`プレドニゾロン：不眠、精神障害`,`ラモトリギン：重篤な皮膚障害（SJS、TEN）`],[4,5],`プレドニゾロン（ステロイド）は不眠・精神障害、ラモトリギンは重篤な皮膚障害（SJS/TEN）が代表的副作用です。オランザピンは高血糖、ピタバスタチンは横紋筋融解症、アミオダロンは間質性肺炎等です。`],
+  [15,0,1,`85歳男性。常用量2倍の睡眠薬処方に疑義照会したが医師がそのまま指示し、調剤交付後に転倒・骨折した事例における薬剤師の法的責任として正しいものを2つ選べ。`,[`薬剤師法第21条の「正当な理由」がなかったので調剤を拒めなかった`,`薬剤師法第21条の「正当な理由」があったので疑いが払拭されるまで調剤を拒むことができた`,`薬剤師法第23条第2項の医師の同意なしに薬剤師判断で半量に変更できた`,`薬剤師法第24条の疑義照会をしたので法的責任は完全に果たした`,`疑義照会したが疑いが払拭されないまま調剤したため法的責任を果たしたとは言えない`],[1,4],`生命・身体に重大な危険を及ぼすおそれがある場合は第21条「正当な理由」により調剤を拒否できます。疑いが晴れないまま調剤交付した場合は法的責任（善管注意義務違反）を免れません。`],
+  [16,0,4,`授乳婦への薬物投与および母乳移行性に関する記述のうち、最も適切なものはどれか。1つ選べ。`,[`授乳婦が医薬品を服用する場合、例外なく常に授乳を完全中止しなければならない`,`一般に、脂溶性が高く、血漿タンパク結合率が低く、分子量が小さい薬物ほど母乳中へ移行しやすい`,`水溶性が高く、血漿タンパク結合率が99%以上の薬物ほど母乳へ高度に移行する`,`乳児への暴露量は母乳移行性（M/P比）のみで決まり乳児のクリアランス能力は無関係である`,`授乳中の服薬に関する安全性情報は専門書籍やデータベース（LactMed等）でも確認できない`],[1],`母乳は脂質を含み血漿よりやや酸性寄りであるため、脂溶性が高く、蛋白結合率が低く（遊離型が多い）、小分子の薬物ほど移行しやすくなります。`],
+  [17,0,4,`高齢者の生理的特徴および薬物動態（ADME）・薬効変化に関する記述のうち、正しいものはどれか。1つ選べ。`,[`加齢に伴い肝・腎機能やクリアランスが低下するため、薬物投与量は低用量より開始し漸増するのが原則である`,`高齢者では受容体感受性が低下するため若年者より大幅に増量する必要がある`,`高齢者では消化管吸収低下が著しいため全薬剤で増量する`,`高齢者における最高投与量は若年者より高く設定されている医薬品がほとんどである`,`全高齢者に共通して用量を一律算定できる計算式が存在する`],[0],`高齢者はStart low, go slow（低用量から開始し慎重に漸増）が原則です。消化管吸収の加齢変化は臨床的意義が小さく、感受性はむしろ亢進する薬剤（BZD系等）が多いです。`],
+  [18,0,4,`3歳男子（12kg）。アセトアミノフェン細粒20%が1回200mg（製剤量）1日2回処方。小児用量1回10〜15mg/kg、1日最大60mg/kg、小児1回最大500mg、1日最大1500mg。誤っているものを1つ選べ。`,[`1回成分量は40mgであり小児の1回用量（120〜180mg）の範囲を超えていない`,`投与量はAugsberger式で換算される用量範囲を超えていない`,`小児科領域の1日最大用量（1500mg）を超えていない`,`小児科領域の1回最大用量（500mg）を超えていない`,`1回成分量は小児用量上限（180mg）を超えているため直ちに疑義照会して減量すべきである`],[4],`20%細粒200mg中の原薬量は200×0.2=40mg（1日80mg）であり、標準用量（120〜180mg/回）の下限より控えめな量で、上限超過ではありません。`],
+  [19,0,4,`84歳女性（44kg、Ccr 66 mL/min）。セフジニル（通常300mg/日、尿中未変化体排泄率fu=0.90）を投与する場合、Giusti-Hayton法による補正係数Gと1日補正投与量Dose'の組み合わせはどれか（正常Ccr=100）。1つ選べ。`,[`G≒0.40、Dose'≒120mg/日`,`G≒0.50、Dose'≒150mg/日`,`G≒0.69、Dose'≒208mg/日（1回約70mg 1日3回）`,`G≒0.85、Dose'≒255mg/日`,`G≒1.00、Dose'≒300mg/日`],[2],`G = 1 - 0.90 × (1 - 66/100) = 1 - 0.90 × 0.34 = 0.694。Dose' = 300 × 0.694 ≒ 208.2mg/日となります。`],
+  [20,0,4,`バンコマイシン塩酸塩（VCM）のTDMおよび投与設計に関する記述のうち、適切なものを2つ選べ。`,[`最新ガイドラインではTDM指標として「AUC/MIC（目標値400〜600）」が推奨されている`,`トラフ値が20µg/mLを超える状態が持続すると腎障害や耳毒性の発現リスクが著しく高まる`,`レッドマン症候群を防ぐため10分以内の急速ワンショット静注を行う`,`ノモグラムで初期投与量を設定する際、肥満患者では実体重のみを用いる`,`偽膜性大腸炎治療の経口バンコマイシン散は全身循環に大量吸収させてTDMを行う`],[0,1],`VCMのTDM指標はAUC/MIC（400〜600）が推奨され、トラフ値20µg/mL超で腎障害リスクが急増します。点滴は60分以上かけます。`],
+  [21,0,6,`簡易懸濁法および服薬支援に関する記述のうち、誤っているものはどれか。1つ選べ。`,[`錠剤やカプセル剤を破砕・粉砕せず約55℃の温湯20mLに投入し約10分間放置崩壊させる`,`ゼラチンカプセル剤は温湯で皮膜が溶解するため脱カプセルせずそのまま投入できる`,`粉砕調剤に比べ飛散・曝露や調剤器具への付着ロス、配合変化を回避できる`,`徐放性製剤や腸溶性製剤は血中濃度急昇や胃内失活を招くため【非適応】である`,`崩壊しにくい硬い素錠は必ずあらかじめ粉砕機で微粉末に粉砕してから温湯に投入しなければならない`],[4],`崩壊しにくい錠剤であっても粉砕はせず、乳棒等で軽く亀裂を入れる（コーティング破壊）程度にとどめて温湯に投入します。`],
+  [22,0,6,`患者の飲み忘れ防止や服薬アドヒアランス向上を目的とした服薬支援に関する記述のうち、誤っているものはどれか。1つ選べ。`,[`配合剤（合剤）への変更は服薬錠数を減らし飲み忘れ防止に有効である`,`経口投与で飲み忘れが多い患者に同効群の貼付剤への変更を処方医へ提案する`,`昼服用の飲み忘れを防ぐため、薬剤師の判断で昼服用分を朝と夕に合算してまとめ飲みさせる`,`認知機能低下患者に対し服薬カレンダーや服薬タイマーを活用する`,`服用時期ごとに一包化し、色分けや日付印字を行う`],[2],`薬剤師の独断で分割服用をまとめ飲みさせることは、最高血中濃度の急昇や副作用を招くため厳禁です。`],
+  [23,0,7,`薬局製剤として漢方製剤（葛根湯）を調製・販売する際の規定に関する記述のうち、正しいものを2つ選べ。`,[`成人1日量（全量25.0g）に水約500mLを加え半量まで煎じつめ、1日3回食間に服用させる`,`煎じる容器として熱伝導性の良い金属製（銅製や鉄製）の鍋が推奨される`,`患者の体質に合わせて生薬の分量を自由に改変して調剤できる`,`製造記録および試験検査記録は製造日から3年間保存しなければならない`,`自薬局での対面販売のほか、他店舗や系列薬局へ卸売・転売できる`],[0,3],`葛根湯は水500mLを半量まで煎じて食間服用、製造記録は3年保存です。銅・鉄鍋は不可（土瓶・耐熱ガラス）、処方改変不可、他店卸売も禁止です。`],
+  [24,0,7,`薬局製剤（薬局製造販売医薬品）の制度および法的規制に関する記述のうち、正しいものを2つ選べ。`,[`製造物責任法（PL法）およびPMDAの医薬品副作用被害救済制度の適用対象である`,`坐剤、軟膏剤、散剤、内服液剤などの剤形を製造・販売できる`,`対面販売のほかインターネットを介した特定販売（通販）が認められている`,`製造販売業許可および製造業許可の有効期間は5年間である`,`薬局製剤指針収載品目であっても全て個別承認が必要である`],[0,1],`薬局製剤はPL法・副作用被害救済制度の対象で、多様な剤形が収載されています。許可有効期間は6年、対面販売限定（ネット販売不可）、指針適合品は届出等で承認不要です。`],
+  [25,0,5,`注射剤の投与経路略語および手技に関する記述のうち、誤っているものを1つ選べ。`,[`エピペンは大腿前外側部に筋肉内注射（IM）する`,`注射針はゲージ（G）数が大きくなるほど細くなり、小さくなるほど太くなる`,`点滴静脈内注射は「DIV」、静脈内注射（ワンショット）は「IV」である`,`皮下注射は「SC」、腹腔内注射は「IP」、皮内注射は「ID」である`,`18G（ゲージ）の針は21G（ゲージ）の針よりも細い`],[4],`ゲージ（G）数は数字が小さいほど太いため、18Gの針は21Gの針よりも「太い」です。`],
+  [26,0,5,`注射剤の配合変化および物理化学的安定性に関する記述のうち、正しいものを2つ選べ。`,[`シクロスポリン注射液はPVC製輸液器具への吸着とDEHP溶出を防ぐためPVCフリーセットを使用する`,`シスプラチン注射液は分解を防ぐため2℃以下の冷蔵庫で冷所保存する`,`Ca2+を含む注射液とHPO4 2-を含む注射液を混注すると難溶性リン酸カルシウム塩が沈殿する`,`アムホテリシンB注射液は安定維持のため生理食塩液で希釈する`,`ダブルバッグ輸液製剤は効率化のため投与前日（24時間前）にあらかじめ開通・混合しておく`],[0,2],`シクロスポリンはPVCフリー使用、Ca2+とHPO4 2-は沈殿します。シスプラチンは2℃以下で結晶析出するため室温保存、アムホテリシンBは5%ブドウ糖液希釈、ダブルバッグは投与直前に開通します。`],
+  [27,0,5,`輸液製剤の分類および特性に関する記述のうち、誤っているものを1つ選べ。`,[`1号液（開始液）は病態不明時や無尿患者でも高K血症を誘発しないようK+を含まない`,`3号液（維持液）はK+を含有するため無尿の急性腎不全患者への大量投与で致死的高K血症のおそれがある`,`高張性脱水（水欠乏性脱水）には細胞内水分補給のため低張電解質輸液を投与する`,`高カロリー輸液（TPN）施行時は乳酸アシドーシス防止のためビタミンB1併用が不可欠である`,`2号液（脱水補給液）は細胞外液と等張でありK+を一切含まない`],[4],`2号液（脱水補給液）は低張電解質輸液であり、K+（約20mEq/L）を含有しているため無尿患者には投与できません。`],
+  [28,0,5,`注射剤の無菌調製および抗がん薬の安全調製に関する記述のうち、正しいものを2つ選べ。`,[`抗がん薬調製には曝露・飛散を防ぐため陰圧構造の「安全キャビネット（クラスII）」を使用する`,`薬剤透過や破損を防ぐためパウダーフリー抗がん薬対応手袋を二重装着（ダブルグロービング）する`,`抗がん薬の無菌調製は一般のクリーンベンチ（陽圧）で行うことが推奨される`,`バイアルから薬液吸入時は内部を陽圧に保ち針穴からの飛散を防止する`,`使用済み抗がん薬バイアルやシリンジは通常の一般ゴミ箱へ廃棄する`],[0,1],`抗がん薬は陰圧の安全キャビネット内で二重手袋を装着して調製し、バイアル内は陰圧（または等圧）に保ち、専用密閉容器に廃棄します。`],
+  [29,0,7,`医薬品の在庫管理および日本薬局方の保存温度に関する記述のうち、誤っているものを1つ選べ。`,[`在庫が設定した発注点に達した時点で自動発注する方法を「発注点方式」と呼ぶ`,`オーファンドラッグや臨時採用薬を都度購入する方法を「当用買い方式」と呼ぶ`,`日本薬局方で「冷所」は1〜15℃、「常温」は15〜25℃、「室温」は1〜30℃と定義される`,`未使用のインスリン製剤は変性防止のため冷凍庫（-20℃）で凍結保存させる`,`部署ごとに一定数配置し使用分を定期補充する方法を「定数配置方式」と呼ぶ`],[3],`インスリン製剤は凍結によりタンパク変性を起こし効力が失われるため「凍結厳禁」です。未使用時は2〜8℃で冷蔵保存します。`],
+  [30,0,1,`麻薬・向精神薬および特定生物由来製品の法的管理に関する記述のうち、正しいものを2つ選べ。`,[`麻薬は鍵をかけた麻薬専用金庫に施錠保管し、覚せい剤原料以外の他剤と同居保管してはならない`,`調剤された麻薬を回収困難な方法で廃棄した場合、廃棄後30日以内に「調剤済麻薬廃棄届」を都道府県知事に提出する`,`向精神薬を廃棄する際はあらかじめ都道府県知事への事前届出・許可が必須である`,`特定生物由来製品の使用記録の保存期間は使用日から起算して5年間である`,`麻薬施用者免許の有効期間は免許授与の日から翌年の11月30日までである`],[0,1],`麻薬は専用金庫（覚せい剤原料のみ同居可）、調剤済麻薬廃棄は30日以内に知事届出です。向精神薬廃棄の事前届出は不要、特定生物由来製品の使用記録保存期間は20年間（講義資料では30年と記載される場合もあるが5年は誤り）、麻薬免許は翌年12月31日までです。`],
+  [31,0,7,`大学病院等における院内製剤に関する記述のうち、誤っているものを1つ選べ。`,[`自施設の特定患者に対する治療・診断の補助を目的として自施設薬剤部で調製される`,`市販品にない特殊な濃度・用量・剤形や試薬等を調製するものを「特殊製剤」と呼ぶ`,`特殊院内製剤を臨床使用する際は院内倫理審査委員会の承認と患者へのICが必須である`,`未承認品であるため国の「医薬品副作用被害救済制度」の救済対象外となる`,`病院経営効率化のため近隣の他病院や薬局へ自由に有償販売・流通させることができる`],[4],`院内製剤は自施設患者への治療目的に限定され、他施設への有償販売や流通は固く禁止されています。`],
+  [32,0,4,`男児7歳（24kg）。クラリス細粒小児用10%を1日3.6g（原薬360mg）1日2回朝夕食後5日分。添付文書：1日10〜15mg/kgを2〜3回分割、成人標準用量400mg/日。鑑査判断として最も適切なものはどれか。1つ選べ。`,[`1日量360mgは小児計算量（240〜360mg/日）の上限内であり成人用量（400mg/日）も超えていないため適正処方である`,`1日量360mgは上限を超えているため200mg/日に減量疑義照会する`,`クラリスロマイシンは小児に絶対禁忌であるため変更照会する`,`7歳男児は1日1回一括投与が義務のため用法を疑義照会する`,`Augsberger式で192mgとなるため192mgに減量処方修正させる`],[0],`24kg×10〜15mg/kg＝240〜360mg/日であり、360mg/日（細粒3.6g）は添付文書範囲内で成人量400mgも超えていないため適正処方です。`],
+  [33,0,2,`68歳男性、安定期の慢性心不全に対しカルベジロール（アーチスト錠）1.25mg 1回1錠 1日2回朝・夕食後14日分が初回処方された。判断として最も適切なものはどれか。1つ選べ。`,[`初回開始用量として1回1.25mg 1日2回は標準適正処方であり、初期の一時的心抑制・浮腫悪化に注意し段階増量する旨を説明する`,`標準用量は1日20mgのため初回から1回10mg 1日2回に増量照会する`,`慢性心不全にアーチスト錠は効果がないため中止を疑義照会する`,`初回開始用量は1回20mg 1日1回のため用法変更を照会する`,`慢性心不全には絶対禁忌のため処方変更を照会する`],[0],`慢性心不全のカルベジロールは極少量の1回1.25mg 1日2回から開始し、心抑制に注意しながら段階的に維持量へ増量します。`],
+  [34,0,3,`78歳男性。インスリン治療中の糖尿病および前立腺肥大症（排尿困難あり）で通院中。オランザピン錠2.5mg就寝前とPL配合顆粒1日4回が処方された。判断として最も適切なものはどれか。1つ選べ。`,[`処方内容に問題はなくそのまま調剤交付する`,`オランザピンは糖尿病に禁忌、PL配合顆粒は前立腺肥大症に禁忌であるため双方について処方変更の疑義照会を行う`,`オランザピンのみ適正でありPL配合顆粒のみ削除照会する`,`PL配合顆粒のみ適正でありオランザピンのみ削除照会する`,`2剤とも適正だが服薬タイミングを朝食後に変更照会する`],[1],`オランザピンは著しい高血糖・ケトアシドーシスのリスクから糖尿病に禁忌、PL配合顆粒はプロメタジンの抗コリン作用で前立腺肥大症に禁忌のため、双方とも疑義照会が必要です。`],
+
+  // === FILE 1: 2026予想問題集第1弾 (34問) ===
+  [35,1,0,`薬剤師の任務及びファーマシューティカルケアに関する記述のうち、正しいのはどれか。1つ選べ。`,[`薬剤師法第1条において薬剤師は医療事業をつかさどると規定されている`,`薬剤師の任務は調剤、医薬品の供給、その他薬事衛生をつかさどることである`,`ファーマシューティカルケアとは処方通りに迅速かつ正確に調剤を行う概念である`,`WHOの定義では最終責任者は病院長であると定められている`,`チーム医療では患者の利益よりも医師の指示遂行を優先しなければならない`],[1],`薬剤師法第1条の規定通り「調剤、医薬品の供給その他薬事衛生をつかさどること」が任務です。ファーマシューティカルケアは患者中心のQOL向上を目指す概念で、責任者は薬剤師です。`],
+  [36,1,0,`医療スタッフの職種と職務内容の組み合わせのうち、正しいのはどれか。1つ選べ。`,[`理学療法士―手芸や工作等の作業活動を通じて機能回復を図る`,`作業療法士―体操、マッサージ、電気刺激等の物理的手段を用いる`,`臨床工学技士―人工心肺装置や人工透析装置等の生命維持管理装置の操作・保守点検を行う`,`視能訓練士―音声機能、言語機能又は聴覚障害に対して訓練を行う`,`言語聴覚士―斜視や弱視等の視機能障害に対して回復訓練を行う`],[2],`臨床工学技士は生命維持管理装置の操作・保守点検を担当します。手芸等は作業療法士、物理療法は理学療法士、言語聴覚障害は言語聴覚士、視機能訓練は視能訓練士です。`],
+  [37,1,0,`チーム医療及び多職種連携における情報共有に関する記述のうち、正しいのはどれか。1つ選べ。`,[`チーム医療の構成員に患者やその家族は含まれない`,`多職種カンファレンスでは薬学専門用語や略語をそのまま使用して説明する`,`薬剤師は自らの知識のみを主張し他職種の意見に意見を述べるべきではない`,`共通の電子カルテやカンファレンスを通じて患者情報を多職種間でリアルタイムに共有することが重要である`,`チーム医療における意思決定は常に医師の単独判断によって行われる`],[3],`共通の電子カルテやカンファレンスでのリアルタイム情報共有が不可欠です。患者・家族も構成員であり、平易な共通言語を用います。`],
+  [38,1,1,`処方箋の記載事項及び形式的監査に関する記述のうち、正しいのはどれか。1つ選べ。`,[`処方箋の使用期間は特に記載がない場合、発行日を含めて原則7日間である`,`「以下余白」の記載や斜線がない場合でも調剤上特に問題とはならない`,`医薬品の特定には「商標名（一般名）」「剤形」「規格単位」の3要素が不可欠である`,`後発医薬品変更不可欄にチェックがあれば医師の署名や押印がなくても効力を持つ`,`有効期間が過ぎた場合でも薬剤師の判断で任意に延長して調剤できる`],[2],`医薬品特定には商標名（一般名）、剤形、規格単位の3要素が不可欠です。使用期間は原則4日間、余白処理は必須、変更不可チェックには署名または押印が必要です。`],
+  [39,1,1,`麻薬処方箋の法的記載事項に関する記述のうち、正しいのはどれか。1つ選べ。`,[`麻薬処方箋には患者の住所の記載は不要である`,`麻薬処方箋には麻薬施用者の免許番号の記載が義務付けられている`,`麻薬処方箋には患者の病名（傷病名）の記載が必須である`,`医師の自筆署名がある場合でも必ず押印がなければ無効となる`,`麻薬処方箋は麻薬管理者免許を持つ薬剤師でなければ調剤できない`],[1],`麻薬処方箋には麻薬施用者免許番号が必須です。患者住所も原則必須、病名は不要、自筆署名があれば押印不要、調剤に麻薬管理者免許は不要です（薬局開設者・薬剤師が調剤可能）。`],
+  [40,1,2,`薬剤の特性と推奨される服用タイミングの組み合わせのうち、正しいのはどれか。1つ選べ。`,[`ボグリボース―食後30分以内`,`プレドニゾロン（ステロイド）―夜間就寝前（副作用防止のため）`,`フロセミド（利尿薬）―夜間就寝前（夜間の血圧低下のため）`,`アレンドロン酸ナトリウム―起床時（食前）`,`イコサペント酸エチル―食間（食事と食事の間）`],[3],`アレンドロン酸ナトリウムは朝起床時（空腹時）に服用します。ボグリボースは食直前、プレドニゾロンとフロセミドは朝、イコサペント酸エチルは食直後です。`],
+  [41,1,2,`食事と薬物動態の関係及び服薬タイミングに関する記述のうち、正しいのはどれか。1つ選べ。`,[`ニロチニブは高脂質食と共に服用すると血中濃度が上昇し毒性が増強するため、食事の1時間前又は食後2時間以降に服用する`,`イコサペント酸エチルは空腹時に服用すると胆汁酸分泌により吸収が著しく促進される`,`脂溶性医薬品の多くは空腹時に服用した方が最高血中濃度が高くなる`,`ビスホスホネート系薬剤は牛乳と一緒に服用すると吸収率が飛躍的に高まる`,`ボグリボースは食後に服用してもα-グルコシダーゼ阻害作用を効果的に発揮する`],[0],`ニロチニブ（タシグナ）は食事の影響で血中濃度・QT延長リスクが急増するため空腹時（食前1時間または食後2時間以降）に服用します。`],
+  [42,1,2,`アレンドロン酸ナトリウムの服薬指導に関する記述のうち、正しいのはどれか。1つ選べ。`,[`起床直後、硬度の高い鉱泉水（ミネラルウォーター）で服用するよう指導する`,`服用後、食道への局所刺激や潰瘍を防止するため少なくとも30分は横にならないよう指導する`,`服用直後に朝食を摂取することで胃粘膜障害を予防できると指導する`,`服用時の水は一口分（約20mL）程度で十分であると指導する`,`カルシウム製剤やカルシウムを多く含む食品と同時に服用するよう指導する`],[1],`食道粘膜への滞留・潰瘍を防ぐため服用後少なくとも30分は横にならないよう指導します。硬水・Ca製剤・飲食は吸収を著しく阻害します。`],
+  [43,1,1,`薬剤師法に規定される薬剤師の義務及び法的責任に関する記述のうち、正しいのはどれか。1つ選べ。`,[`薬剤師法第21条により調剤の要求があった場合、いかなる理由があっても拒絶できない`,`薬剤師法第23条により処方箋に記載された医薬品に変更を加える場合、事前に処方した医師の同意を得なければならない`,`薬剤師法第24条により疑義照会で医師と連絡がつかない場合、自己判断で調剤してよい`,`用量が明らかに過量であっても指示通り調剤すれば法的責任は一切生じない`,`疑義照会による処方変更は調剤録への記録義務はあるが処方箋への記載義務はない`],[1],`薬剤師法第23条第2項により、処方箋変更には原則として処方医の事前同意が必要です。正当な理由があれば第21条で調剤拒絶可能、変更時は処方箋と調剤録の双方に記録します。`],
+  [44,1,3,`添付文書の【警告】欄に記載されている事項に関する記述のうち、正しいのはどれか。1つ選べ。`,[`ゲフィチニブ―投与初期に急性肺障害・間質性肺炎が発現し致死的な経過をたどることがある`,`アミオダロン塩酸塩―消失半減期が約2時間と極めて短いため投与中止後も速やかに作用が消失する`,`高カロリー輸液（TPN）―ビタミンB1を配合せずに継続投与すると高血糖性高浸透圧様状態を引き起こす`,`ソリブジン―フッ化ピリミジン系抗悪性腫瘍剤との併用により血中尿酸値が著しく低下する`,`カペシタビン―アロプリノールとの併用により深刻な骨髄抑制が発現する`],[0],`ゲフィチニブ（イレッサ）の警告は急性肺障害・間質性肺炎です。アミオダロンの半減期は19〜53日、TPNビタミンB1欠乏は乳酸アシドーシス、ソリブジン+5-FU系は重篤な血液障害（骨髄抑制）です。`],
+  [45,1,3,`医薬品の【禁忌】設定に関する記述のうち、正しいのはどれか。1つ選べ。`,[`PL配合顆粒は前立腺肥大症による尿路閉塞のある患者には抗ヒスタミン成分（抗コリン作用）を含むため【禁忌】である`,`カルベジロールは気管支喘息の患者に選択的β1受容体遮断作用を示すため安心して使用できる`,`ピオグリタゾン塩酸塩は心不全患者において循環血液量を減少させるため推奨される`,`メトホルミン塩酸塩は脱水状態の患者において乳酸アシドーシス防止のため使用される`,`イプロトラミド（ジソピラミド等抗コリン薬）は緑内障患者において房水排泄を促進するため第一選択となる`],[0],`PL配合顆粒はプロメタジン等の抗コリン作用により前立腺肥大症に伴う排尿障害・緑内障に禁忌です。カルベジロールは喘息禁忌、ピオグリタゾンは心不全禁忌、メトホルミンは脱水禁忌です。`],
+  [46,1,3,`重大な副作用と観察すべき臨床検査値又は画像所見の組み合わせのうち、正しいのはどれか。1つ選べ。`,[`アトルバスタチンカルシウム（横紋筋融解症）―血清CK値及び血清・尿中ミオグロビン値の上昇`,`メトトレキサート（間質性肺炎）―胸部CTにおける「胸水貯留なし」の正常所見`,`ロサルタンカリウム（高カリウム血症）―血清カリウム値の著しい低下（<3.5 mEq/L）`,`シクロホスファミド（出血性膀胱炎）―尿検査における蛋白尿の消失`,`リルマザホン塩酸塩（無顆粒球症）―血液検査における好中球数の著しい増加`],[0],`スタチン系の横紋筋融解症では血清CKとミオグロビン値が上昇します。間質性肺炎はすりガラス陰影、高K血症はK値上昇、出血性膀胱炎は血尿、無顆粒球症は好中球激減です。`],
+  [47,1,4,`小児薬用量の算出方法に関する記述のうち、正しいのはどれか。1つ選べ。`,[`Augsberger（オウグスバーガー）式（II式）は「小児量＝[(年齢×4＋20)/100]×成人量」で算出される`,`小児薬用量の算出量が成人量を超えた場合はそのまま算出量を投与する`,`Von Harnack換算表は主に小児の体表面積（m2）のみを基準として決定する`,`Crawford式は小児の年齢のみに基づいて簡便に算出する公式である`,`新生児は肝・腎機能の発達が著しいため成人より体重当たり高用量が必要である`],[0],`Augsberger II式は「(年齢×4+20)/100×成人量」です。成人量超過は不可、Von Harnackは年齢基準、Crawfordは体表面積基準、新生児は代謝・排泄能未熟のため減量が必要です。`],
+  [48,1,4,`高齢者の解剖生理機能変化と薬物動態に関する記述のうち、正しいのはどれか。1つ選べ。`,[`高齢者では全水分量が増加するため水溶性医薬品の分布容積（Vd）は拡大する`,`高齢者では体脂肪率が上昇するため脂溶性医薬品の分布容積（Vd）が拡大し半減期が延長しやすい`,`高齢者では腎血流量及びGFRが上昇するため腎排泄型薬剤の半減期が短縮する`,`高齢者では肝血流量及び肝代謝酵素活性が増加するため初回通過効果薬の血中濃度が低下する`,`高齢者では血清アルブミン濃度の増加により遊離型血中濃度が低下する`],[1],`高齢者では体脂肪率上昇に伴い脂溶性薬物の分布容積（Vd）が拡大し半減期が延長します。水分量・GFR・肝血流量・アルブミンはいずれも低下します。`],
+  [49,1,4,`妊婦及び授乳婦の薬物動態並びに服薬指導に関する記述のうち、正しいのはどれか。1つ選べ。`,[`妊娠中期から後期にかけて循環血液量及びGFRは低下する`,`脂溶性が高く、分子量が小さく、血漿蛋白結合率が低い薬剤ほど母乳中へ移行しやすい`,`授乳婦が薬剤を服用する場合、母乳中濃度が最高となる服薬直後に授乳することが推奨される`,`乳児への影響は薬剤の母乳移行性のみで決定され乳児の代謝能力は関係しない`,`器官形成期（妊娠4〜7週）は薬剤の影響を最も受けにくい時期である`],[1],`脂溶性が高く、低分子量で、蛋白結合率が低い薬剤ほど母乳移行しやすいです。妊娠中期〜後期はGFR上昇、授乳は服薬直前またはピーク回避、妊娠4〜7週（絶対過敏期）は催奇形性リスク最高です。`],
+  [50,1,4,`腎機能の評価及びCockcroft-Gault式を用いたCcr算出に関する記述のうち、正しいのはどれか。1つ選べ。`,[`高齢者では筋肉量の低下に伴い血清クレアチニン（Scr）値が低くなり、腎機能が高く見積もられることがある`,`肥満患者のCcr算出に実測体重を使用するとCcr値が著しく過小評価される`,`女性の場合は男性の算出値に1.15を乗じて補正する`,`男性における理想体重（IBW）の計算式は「IBW＝45.5＋2.3×(身長[cm]−152.4)/2.54」である`,`Scr値は食事中のタンパク質摂取量や筋肉量の影響を一切受けない`],[0],`筋肉量低下によりScrが低値になると見かけ上のCcrが高く算出（過大評価）されます。肥満時の実体重使用も過大評価、女性補正は0.85倍、男性IBWの基礎値は50（45.5は女性）です。`],
+  [51,1,4,`腎機能低下患者におけるGiusti-Hayton法による投与量補正に関する記述のうち、正しいのはどれか。1つ選べ。`,[`補正係数Gは「G＝1−fe×(1−Ccr/100)」で表される（fe：腎排泄型分画）`,`腎未変化体排泄率（fe）が0の薬剤ではCcrが低下してもGは大きく減少する`,`投与間隔を固定して投与量を減量する場合、Dose'＝Dose/Gで算出する`,`投与量を固定して投与間隔を延長する場合、τ'＝τ×Gで算出する`,`Ccrが100 mL/minの正常腎機能患者においてGの値は0となる`],[0],`G＝1−fe×(1−Ccr/100)です。fe=0ならG=1（減量不要）、減量時はDose'＝Dose×G、間隔延長時はτ'＝τ/G、Ccr=100ならG=1です。`],
+  [52,1,4,`バンコマイシン塩酸塩（VCM）のTDM及び投与設計に関する記述のうち、正しいのはどれか。1つ選べ。`,[`VCMは主として肝臓で代謝されるため肝機能低下患者で調節が必要である`,`VCMの有効性・安全性指標として推奨されるPK/PDパラメータは「Cmax/MIC」である`,`VCMのトラフ血中濃度が20µg/mLを超えると腎障害や急性聴覚障害の危険性が増大する`,`レッドマン症候群防止のため10分以内で急速静注する`,`TDM初期投与設計は全ての患者で体重のみで一律決定しCcrは不要である`],[2],`VCMはトラフ血中濃度20µg/mL超で腎障害や聴覚障害リスクが急増します。主として腎排泄、指標はAUC/MIC、点滴は60分以上、初期設計にはCcrが必要です。`],
+  [53,1,5,`注射剤の投与経路、略語及び投与方法に関する記述のうち、正しいのはどれか。1つ選べ。`,[`「IM」は点滴静脈内注射（Intravenous Drip Infusion）を意味する`,`「SC」は筋肉内注射（Intramuscular Injection）を意味する`,`ゲージ（G）は数字が大きくなるほど針の外径が太くなる`,`「DIV」は静脈内注射を意味し数秒から数分で直接注射する`,`「IP」は腹腔内注射（Intraperitoneal Injection）を意味する略語である`],[4],`IPは腹腔内注射（Intraperitoneal）です。IMは筋注、SCは皮下注、DIVは点滴静注、ゲージは数字が大きいほど細くなります。`],
+  [54,1,5,`塩化カリウム（KCl）注射液の安全管理及び投与制限に関する記述のうち、正しいのはどれか。1つ選べ。`,[`塩化カリウム注射液は急速静注を行うことで心肥大を防止できる`,`塩化カリウムの静脈内投与時の投与濃度制限は原則として40 mEq/L以下（点滴中）である`,`投与速度制限は原則として100 mEq/時間以下である`,`誤投与防止のため一般病棟の棚に希釈せず常時大量保管する`,`警告表示の添付は法律で禁止されている`],[1],`KCl注射液は濃度40 mEq/L以下、速度20 mEq/時間以下が原則で、原液の急速静注は致死的心停止を起こすため絶対禁忌です。`],
+  [55,1,5,`注射剤の配合変化及び取り扱い上の注意に関する記述のうち、正しいのはどれか。1つ選べ。`,[`シクロスポリン注射液はDEHP溶出防止のためPVC製輸液セットを使用する`,`シスプラチン注射液は冷蔵庫（2℃以下）で凍結保存しなければならない`,`カルシウム塩を含む注射剤とリン酸塩を含む注射剤を混合すると難溶性塩を形成して白濁・沈殿を生じる`,`アムホテリシンB注射液は生理食塩液で希釈すると溶解性が向上する`,`ジアゼパム注射液を水性輸液と混合すると結晶析出が防止され清明になる`],[2],`Ca塩とリン酸塩の混合は難溶性リン酸カルシウムの白濁・沈殿を生じます。シクロスポリンはPVCフリー使用、シスプラチンは冷所禁止、アムホテリシンBは5%ブドウ糖液、ジアゼパムは水性混注で結晶析出します。`],
+  [56,1,5,`電解質輸液製剤の分類と臨床適用に関する記述のうち、正しいのはどれか。1つ選べ。`,[`1号液（開始液）はK+を含有するため無尿や病態不明の患者に安全に使用できる`,`2号液（脱水補給液）は細胞内液及び細胞外液の双方の脱水に用いられ、カリウムを含有する`,`3号液（維持液）はK+を全く含まず術後早期の排尿確認前に投与される`,`4号液（術後回復液）は高濃度のNa及びKを含み細胞外液補充を主目的とする`,`高張性脱水には生理食塩液などの高張電解質輸液を優先して投与する`],[1],`2号液（脱水補給液）はK+を含有し細胞内液・細胞外液の脱水に用います。1号液・4号液はK+不含、3号液はK+含有、高張性脱水は低張輸液（水補給）を用います。`],
+  [57,1,5,`完全中心静脈栄養（TPN）及び高カロリー輸液に関する記述のうち、正しいのはどれか。1つ選べ。`,[`肝不全用アミノ酸製剤は芳香族アミノ酸（AAA）を高濃度に含みBCAAを低減させている`,`微量元素製剤に含有される亜鉛（Zn）が長期TPNで欠乏すると頑固な皮疹や味覚障害、脱毛が発現する`,`TPN基本液にビタミンB1を添加せずに大量投与するとアルカローシスが誘発される`,`TPN輸液は末梢静脈から安全に持続投与（最大浸透圧比1.0）が行われる`,`鉄（Fe）欠乏は長期TPNで甲状腺機能低下症を招く主因となる`],[1],`亜鉛（Zn）欠乏では皮膚炎（皮疹）・味覚障害・脱毛・創傷治癒遅延を生じます。肝不全製剤はBCAA多・AAA少、B1未添加は乳酸アシドーシス、TPNは浸透圧比3〜6のため中心静脈投与です。`],
+  [58,1,5,`無菌調製環境及び無菌操作の手技に関する記述のうち、正しいのはどれか。1つ選べ。`,[`クリーンベンチ内は環境清浄度「クラス10,000（FS-209E）」が維持されている`,`ゴム栓に注射針を刺入する際、ゴム片が削り取られて薬液中に混入する現象を「コアリング」と呼ぶ`,`コアリング防止には刃面を横に向け30度の角度で一気に刺入する`,`アンプルカット時は70%イソプロパノール消毒後、拭き取らず濡れたまま折る`,`バイアルから薬液吸引時は内部圧力を著しく高圧に維持する`],[1],`ゴム片が削り取られる現象をコアリングと呼びます。防止にはベベルを上向き45〜60度で刺入し起こして垂直に刺します。クリーンベンチはクラス100です。`],
+  [59,1,5,`抗悪性腫瘍薬（抗がん薬）の安全調製及び曝露対策に関する記述のうち、正しいのはどれか。1つ選べ。`,[`抗がん薬の調製は気流が前面に向かって吹き出すクリーンベンチ内で行う`,`安全キャビネットは室内への薬物飛散を防止するため内部が陰圧に保持されている`,`着用する手袋は医療用パウダー付き天然ゴム手袋1組で十分である`,`シリンジと針の接合にはスリップトランスファー型を使用する`,`破砕・飛散した抗がん薬の拭き取りは乾いたガーゼで乾式清掃を行う`],[1],`安全キャビネットは内部を陰圧に保ち作業者への飛散を防止します。パウダーフリー二重手袋、ルアーロック型、湿式清掃が原則です。`],
+  [60,1,6,`一包化調剤の適否及び服薬支援に関する記述のうち、正しいのはどれか。1つ選べ。`,[`吸湿性が極めて強い薬剤（バルプロ酸Na等）でも希望があれば無条件で一包化する`,`一包化調剤を行うには原則として処方医による「一包化指示」が必要である`,`光に不安定な薬剤は透明なOPPフィルムによる一包化調剤に最も適している`,`患者が自分で服用量を調節する薬剤（下剤、頓服薬等）も一緒に一包化すべきである`,`一包化調剤は調剤時間が短縮されるため薬剤師の監査負担を大幅に軽減させる`],[1],`一包化調剤は原則として処方医の指示が必要です。吸湿性薬・光不安定薬・自己調節薬は一包化を避け、監査負担はむしろ増大します。`],
+  [61,1,6,`簡易懸濁法の手順及び適応薬剤に関する記述のうち、正しいのはどれか。1つ選べ。`,[`あらかじめ乳鉢で細かく粉砕した後に水に懸濁させる`,`崩壊・懸濁に使用する温湯の温度は原則として約55℃（50〜60℃）が推奨される`,`腸溶錠は簡易懸濁法による投与に極めて適している`,`徐放性製剤は簡易懸濁法を行っても放出制御機構が破壊されることはない`,`簡易懸濁法は経管チューブ閉塞原因となるため使用できない`],[1],`簡易懸濁法は約55℃（50〜60℃）の温湯20mLで10分間放置崩壊させます。粉砕不要でチューブ閉塞を減らせますが、腸溶錠・徐放性製剤は非適応です。`],
+  [62,1,6,`服薬アドヒアランス及び患者支援に関する記述のうち、正しいのはどれか。1つ選べ。`,[`「コンプライアンス」とは患者が治療方針の決定に主体的・積極的に参加して服薬する概念である`,`「アドヒアランス」とは患者が医師の指示に従い受動的に服用することである`,`残薬が生じる要因として副作用への不安、飲み忘れ、手先の不器用さ、服薬の複雑さ等がある`,`服薬カレンダーや服薬時計の活用はアドヒアランス低下の原因となるため控えるべきである`,`ICTツールを用いたフォローアップは2026年調剤報酬改定で全廃された`],[2],`残薬要因には副作用不安・飲み忘れ・手指不自由・服薬の複雑さ等があります。主体的参加がアドヒアランス、受動的遵守がコンプライアンスです。`],
+  [63,1,7,`医薬品の購入及び在庫管理方式に関する記述のうち、正しいのはどれか。1つ選べ。`,[`「発注点方式」とは在庫量が発注点を下回った際、あらかじめ定めた数量を発注する方式である`,`「当用買い方式」とは一定周期ごとに在庫を調査し使用予測に基づき発注する方式である`,`「定期発注方式」とは高額医薬品やオーファンドラッグ購入に主として用いられる`,`「定数配置方式」とは毎月末に在庫をゼロにする在庫削減手法である`,`ABC分析でAグループは最も簡易に管理すべきである`],[0],`発注点方式は在庫が発注点を下回ったら定量発注する方式です。オーファンドラッグ等は当用買い、定周期発注が定期発注、病棟常備は定数配置、Aグループは最重点管理です。`],
+  [64,1,1,`麻薬、向精神薬及び覚せい剤原料の管理に関する記述のうち、正しいのはどれか。1つ選べ。`,[`麻薬は他剤と一緒に鍵をかけた可動式の整理箱に保管できる`,`麻薬保管金庫は容易に持ち運べる小型の手提げ金庫を使用しなければならない`,`調剤された麻薬を廃棄する場合、他職員立会いの下で回収不能な方法で行い30日以内に知事に届け出る`,`第1種向精神薬は麻薬と同一の麻薬金庫内に施錠保管しなければならない`,`覚せい剤原料は一般的なオープン棚に保管することができる`],[2],`調剤済麻薬の廃棄は他職員立会いで回収不能な方法で行い、30日以内に「調剤済麻薬廃棄届」を都道府県知事に提出します。麻薬金庫は固定式・他剤不可、覚せい剤原料は施錠保管です。`],
+  [65,1,1,`毒薬及び劇薬の法的表示及び保管規定に関する記述のうち、正しいのはどれか。1つ選べ。`,[`毒薬の直接の容器・被包には「黒地に白枠・白字」で品名及び「毒」の文字を記載する`,`劇薬の直接の容器・被包には「赤地に白枠・赤字」で品名及び「劇」の文字を記載する`,`劇薬は鍵をかけた堅固な設備に保管する義務がある`,`毒薬は他剤と区別せず一般薬と並べて保管できる`,`毒薬及び劇薬は18歳未満の者にはいかなる場合でも交付禁止である`],[0],`毒薬は「黒地に白枠・白字」で品名と「毒」、劇薬は「白地に赤枠・赤字」で品名と「劇」です。施錠保管義務は毒薬のみ、交付禁止は14歳未満です。`],
+  [66,1,7,`薬局製剤（薬局製造販売医薬品）の制度に関する記述のうち、正しいのはどれか。1つ選べ。`,[`薬局製剤は厚生労働大臣が指定する範囲内（薬局製剤指針）で製造販売業及び製造業の許可を得て製造販売される`,`製造した医薬品は他の薬局や卸売業者へ自由に転売・卸売できる`,`製造販売業許可及び製造業許可の有効期間は原則として10年である`,`製造販売品質管理基準（GQP）や製造販売後安全管理基準（GVP）は適用されない`,`健康被害が発生した場合、製造物責任法（PL法）の対象から除外される`],[0],`薬局製剤は薬局ごとに製造販売業・製造業許可（6年更新）を得て指針範囲内で製造販売します。転売不可、GQP/GVP・PL法・救済制度適用です。`],
+  [67,1,7,`薬局製剤における漢方製剤（葛根湯）の調製・管理に関する記述のうち、正しいのはどれか。1つ選べ。`,[`患者の症状に合わせて生薬の一部を削除（去加）して製造できる`,`抽出効率を高めるため鉄製又は銅製の鍋を使用することが推奨される`,`葛根湯の1日量（全量）の生薬合計水準は薬局製剤指針において25.0gと定められている`,`製造記録及び試験検査記録は製造日から1年間保存しなければならない`,`容器には製造業者氏名・製造番号・使用期限等の記載は不要である`],[2],`薬局製剤指針で葛根湯1日量は25.0gと規定され、去加改変は不可、土瓶・耐熱ガラス使用、記録3年保存、法定表示必須です。`],
+  [68,1,7,`院内製剤の目的、分類及び実施手続に関する記述のうち、正しいのはどれか。1つ選べ。`,[`病院の収益向上を目的として他病院や薬局に販売するため調製される`,`特殊院内製剤を調製・使用する際は院内倫理委員会（IRB）の承認及び患者へのICが必須である`,`院内予製剤とは個別患者の処方に応じてその都度調製される即時製剤である`,`投与により重篤な健康被害が生じた場合、医薬品副作用被害救済制度の給付対象となる`,`市販品で代替可能な製剤でもコスト削減目的なら自由に院内製剤として調製してよい`],[1],`特殊院内製剤では倫理委員会承認とICが必須です。他施設販売・営利不可、市販品代替不可、救済制度対象外です。`],
+
+  // === FILE 2: 用量用法100問 (100問) ===
+  [69,2,2,`アダラートCR錠（ニフェジピン）の高血圧症に対する標準的な用量・用法はどれか。1つ選べ。`,[`1回20mg 1日1回 朝食後（最大60mg/日）`,`1回20mg 1日3回 毎食後`,`1回10mg 1日2回 朝・夕食後`,`1回40mg 1日2回 朝・就寝前`],[0],`アダラートCR錠は24時間持続性製剤であり、通常1日1回20〜40mgを朝食後に経口投与します（最大60mg/日、粉砕不可）。`],
+  [70,2,2,`ノルバスク錠 / アムロジンOD錠（アムロジピン）の高血圧症に対する標準的な用量・用法はどれか。1つ選べ。`,[`1回2.5〜5mg 1日1回 朝食後（最大10mg/日）`,`1回10mg 1日3回 毎食後`,`1回20mg 1日2回 朝・夕食後`,`1回0.5mg 1日1回 就寝前`],[0],`アムロジピンは半減期が長く1日1回2.5〜5mgを朝食後（最大10mg/日）に投与します。`],
+  [71,2,2,`アジルバ錠（アジルサルタン）の高血圧症に対する成人標準的な用量・用法はどれか。1つ選べ。`,[`1回20mg 1日1回 朝食後（最大40mg/日）`,`1回100mg 1日3回 毎食後`,`1回50mg 1日2回 朝・夕食後`,`1回2.5mg 1日1回 就寝前`],[0],`アジルサルタン（アジルバ）はARBであり、通常成人1日1回20mgを朝食後に投与します（最大40mg/日）。`],
+  [72,2,2,`ミカルディス錠（テルミサルタン）の高血圧症に対する標準的な用量・用法はどれか。1つ選べ。`,[`通常1日1回40mg 朝食後（1日20mg開始・最大80mg/日）`,`通常1日3回 1回40mg 毎食後`,`通常1日2回 1回80mg 朝・夕食後`,`通常1日1回5mg 就寝前`],[0],`テルミサルタンは通常1日1回40mg（20mg開始、最大80mg/日）を朝食後に投与します。`],
+  [73,2,2,`レニベース錠（エナラプリルマレイン酸塩）の高血圧症に対する標準的な用量・用法はどれか。1つ選べ。`,[`1回5〜10mg 1日1回 朝食後`,`1回50mg 1日3回 毎食後`,`1回100mg 1日2回 朝・夕食後`,`1回0.5mg 1日1回 就寝前`],[0],`エナラプリル（ACE阻害薬）は通常成人1回5〜10mgを1日1回朝食後に経口投与します。`],
+  [74,2,2,`アーチスト錠（カルベジロール）の本態性高血圧症に対する標準的な用量・用法はどれか。1つ選べ。`,[`1回10〜20mg 1日1回 朝食後`,`1回1.25mg 1日2回 朝・夕食後`,`1回100mg 1日3回 毎食後`,`1回50mg 1日2回 朝・就寝前`],[0],`高血圧症では1回10〜20mgを1日1回朝食後に投与します（心不全用量と混同しないこと）。`],
+  [75,2,2,`アーチスト錠（カルベジロール）の慢性心不全に対する標準的な開始用量・増量法はどれか。1つ選べ。`,[`1回1.25mg 1日2回食後より開始（維持量1回2.5〜10mg 1日2回）`,`1回20mg 1日1回より開始`,`1回50mg 1日3回毎食後より開始`,`1回10mg 1日1回就寝前より開始`],[0],`慢性心不全では心抑制による悪化を防ぐため極少量の1回1.25mg 1日2回食後から開始し、段階的に増量します。`],
+  [76,2,2,`アーチスト錠（カルベジロール）の頻脈性心房細動に対する標準的な開始用量・最高用量はどれか。1つ選べ。`,[`1回5mg 1日1回開始（最高用量20mg 1日1回）`,`1回1.25mg 1日2回開始（最高用量5mg 1日2回）`,`1回50mg 1日3回開始（最高用量200mg 1日3回）`,`1回100mg 1日1回開始（最高用量400mg 1日1回）`],[0],`頻脈性心房細動では1回5mg 1日1回から開始し、効果不十分時は10mg、20mgと段階増量します。`],
+  [77,2,2,`ラシックス錠（フロセミド）の高血圧症・浮腫に対する標準的な用量・服薬タイミングはどれか。1つ選べ。`,[`1日1回40〜80mg 朝食後（夜間頻尿防止）`,`1日1回40〜80mg 就寝前`,`1日3回 1回100mg 毎食後`,`1日2回 1回200mg 朝・夕食後`],[0],`ループ利尿薬フロセミドは夜間頻尿や中途覚醒を防ぐため1日1回40〜80mgを朝食後に投与します。`],
+  [78,2,2,`フルイトラン錠（トリクロルメチアジド）の高血圧症に対する標準的な1日用量・投与方法はどれか。1つ選べ。`,[`1日2〜8mgを1日1〜2回に分割経口投与`,`1日100〜200mgを1日3回毎食後投与`,`1日50mgを就寝前に単回投与`,`1日0.5mgを週1回朝起床時投与`],[0],`サイアザイド系利尿薬トリクロルメチアジドは1日2〜8mgを1日1〜2回に分割経口投与します。`],
+  [79,2,2,`サムスカ錠（トルバプタン）の心不全における体液貯留に対する標準的な用量・用法はどれか。1つ選べ。`,[`1日1回15mg 朝食後経口投与`,`1日3回 1回100mg 毎食後経口投与`,`1日2回 1回60mg 朝・夕食後経口投与`,`1日1回0.5mg 就寝前経口投与`],[0],`バソプレシンV2受容体拮抗薬トルバプタンは心不全体液貯留に1日1回15mgを朝食後等に投与します。`],
+  [80,2,2,`アンカロン錠（アミオダロン塩酸塩）の不整脈治療における導入期および維持期の標準的な用量設定はどれか。1つ選べ。`,[`導入期：1日400mg（1〜2週間）→ 維持期：1日200mg（1〜2回分割）`,`導入期：1日10mg → 維持期：1日100mg`,`導入期：1日1000mg → 維持期：1日800mg`,`導入期・維持期ともに一律1日50mg固定`],[0],`Vdが大きく半減期19〜53日と長いため、導入期1日400mgで飽和させ、維持期1日200mgへ減量します。`],
+  [81,2,2,`ワソラン錠（ベラパミル塩酸塩）の頻脈性不整脈・狭心症に対する標準的な用量・用法はどれか。1つ選べ。`,[`1回40〜80mg 1日3回 毎食後`,`1回200mg 1日1回 就寝前`,`1回5mg 1日1回 朝食後`,`1回500mg 1日2回 朝・夕食後`],[0],`Ca拮抗薬ベラパミルは頻脈性不整脈や狭心症に1回40〜80mgを1日3回毎食後に投与します。`],
+  [82,2,2,`シベノール錠（シベンゾリンコハク酸塩）の頻脈性不整脈に対する開始量・最高用量・投与回数はどれか。1つ選べ。`,[`1日300mgより開始（1日3回分割、最高450mg/日）`,`1日50mgより開始（1日1回、最高100mg/日）`,`1日800mgより開始（1日2回、最高1200mg/日）`,`1日10mgより開始（1日4回、最高20mg/日）`],[0],`Naチャネル遮断薬シベンゾリンは1日300mg（1回100mg 1日3回）から開始し、最高450mg/日です（低血糖注意）。`],
+  [83,2,2,`ジゴシン錠（ジゴキシン）のうっ血性心不全に対する標準的な維持療法の用量・用法はどれか。1つ選べ。`,[`1日1回0.25〜0.5mg 朝食後経口投与`,`1日3回 1回10mg 毎食後経口投与`,`1日2回 1回50mg 朝・夕食後経口投与`,`1日1回5mg 就寝前経口投与`],[0],`ジゴキシンの維持量は通常1日1回0.25〜0.5mg（高齢者・腎低下時は0.125mg等へ減量）です。`],
+  [84,2,2,`バイアスピリン錠（アスピリン腸溶錠）の抗血小板作用を目的とした標準的な用量・用法はどれか。1つ選べ。`,[`1日1回100mg 朝食後`,`1日3回 1回1500mg 毎食後`,`1日2回 1回500mg 朝・夕食後`,`1日1回15mg 就寝前`],[0],`低用量アスピリン（1日1回100mg）によりCOX-1を選択的に不可逆阻害し血小板凝集を抑制します。`],
+  [85,2,2,`プラビックス錠（クロピドグレル）の虚血性脳血管障害・心疾患に対する標準的な用量・用法はどれか。1つ選べ。`,[`通常1日1回75mg 朝食後（PCI初日は300mg単回負荷）`,`通常1日3回 1回200mg 毎食後`,`通常1日2回 1回500mg 朝・夕食後`,`通常1日1回5mg 就寝前`],[0],`クロピドグレルは通常1日1回75mgを投与し、PCI適用初日のみ負荷投与として300mgを単回投与します。`],
+  [86,2,2,`ワーファリン錠（ワルファリンカリウム）の初回投与量および用量決定方法はどれか。1つ選べ。`,[`通常初回1〜5mgを1日1回投与し、血液凝固能検査（PT-INR）で目標値に入るよう調節する`,`全患者に対し一律1日100mgを1日3回固定投与する`,`初回100mgを急速静注し翌日以降は中止する`,`年齢・体重によらず初回0.01mgを一生涯変更しない`],[0],`個人差が大きいため初回1〜5mgを1日1回投与し、PT-INR値をモニタリングしながら維持量を決定します。`],
+  [87,2,2,`プラザキサカプセル（ダビガトラン）の非弁膜症性心房細動患者に対する標準的な用量・用法はどれか。1つ選べ。`,[`通常1回150mg 1日2回朝・夕食後（75歳以上やCcr30-50では1回110mg 1日2回）`,`通常1回500mg 1日1回朝食後`,`通常1回10mg 1日3回毎食後`,`通常1回1g 週1回朝起床時`],[0],`ダビガトランは通常1回150mg 1日2回、高齢者（75歳以上）や中等度腎障害（Ccr 30-50）等では1回110mg 1日2回に減量します。`],
+  [88,2,2,`ベイスンOD錠（ボグリボース）の糖尿病に対する標準的な用量・用法はどれか。1つ選べ。`,[`通常成人1回0.2mgを1日3回毎食直前に経口投与`,`通常成人1回1.0mgを1日1回就寝前に経口投与`,`通常成人1回5.0mgを1日3回毎食後に経口投与`,`通常成人1回10mgを1日2回朝・夕食後経口投与`],[0],`α-グルコシダーゼ阻害薬ボグリボースは食後血糖上昇抑制のため必ず「1回0.2mg 1日3回毎食直前」に服用します。`],
+  [89,2,2,`メトグルコ錠（メトホルミン塩酸塩）の2型糖尿病に対する初期用量・最大投与量はどれか。1つ選べ。`,[`初期用量1日500mg（1日2〜3回分割）・最高投与量1日2250mg`,`初期用量1日10mg・最高投与量1日20mg`,`初期用量1日3000mg・最高投与量1日5000mg`,`初期用量1日0.5mg・最高投与量1日1mg`],[0],`メトホルミンは1日500mg（2〜3回分割）より開始し、維持量750〜1500mg、最高1日2250mgまで増量可能です。`],
+  [90,2,2,`ジャヌビア錠（シタグリプチンリン酸塩）の2型糖尿病に対する標準的な用量・用法はどれか。1つ選べ。`,[`通常成人1回50mgを1日1回朝食後に経口投与（最大100mg/日）`,`通常成人1回500mgを1日3回毎食後`,`通常成人1回5mgを1日2回朝・夕食直前`,`通常成人1回100mgを1日1回就寝前`],[0],`DPP-4阻害薬シタグリプチンは通常1日1回50mg（最大100mg/日）を投与します。`],
+  [91,2,2,`アマリール錠（グリメピリド）の2型糖尿病に対する初期用量・最大投与量はどれか。1つ選べ。`,[`初期用量1日0.5〜1mg（1日1〜2回朝または朝夕）・最高投与量1日6mg`,`初期用量1日50mg・最高投与量1日200mg`,`初期用量1日10mg・最高投与量1日50mg`,`初期用量1日0.05mg・最高投与量1日0.1mg`],[0],`SU薬グリメピリドは低血糖防止のため1日0.5〜1mgの少量から開始し、最高1日6mgです。`],
+  [92,2,2,`アクトス錠（ピオグリタゾン塩酸塩）の2型糖尿病に対する標準用量および高齢者開始用量はどれか。1つ選べ。`,[`通常1日1回15〜30mg（高齢者は15mgより開始、最大45mg/日）`,`通常1日3回 1回100mg（最大900mg/日）`,`通常1日1回50mg就寝前（最大100mg/日）`,`通常1日2回 1回1mg（最大2mg/日）`],[0],`ピオグリタゾンは通常1日1回15〜30mg、高齢者は浮腫・心不全予防のため15mgから開始します（最大45mg/日）。`],
+  [93,2,2,`リピトール錠（アトルバスタチン）の高コレステロール血症に対する標準用量・最大投与量（重症例）はどれか。1つ選べ。`,[`通常1日1回10mg（重症例最大20mg/日）`,`通常1日3回 1回100mg（最大600mg/日）`,`通常1日2回 1回50mg（最大200mg/日）`,`通常1日1回1mg（最大2mg/日）`],[0],`アトルバスタチンは通常1日1回10mg、重症例では1日20mgまで増量可能です（家族性高コレステロール血症は40mg/日まで）。`],
+  [94,2,2,`リバロ錠（ピタバスタチン）の高コレステロール血症に対する標準用量・最大投与量はどれか。1つ選べ。`,[`通常1日1回1〜2mg（最大4mg/日）`,`通常1日1回20mg（最大80mg/日）`,`通常1日3回 1回10mg（最大30mg/日）`,`通常1日2回 1回50mg（最大100mg/日）`],[0],`ピタバスタチンは通常1日1回1〜2mgを経口投与し、最大4mg/日まで増量できます。`],
+  [95,2,2,`フェブリク錠（フェブキソスタット）の高尿酸血症に対する開始用量および段階増量法はどれか。1つ選べ。`,[`1日1回10mg開始→2週後20mg→6週後40mgへ増量（最大60mg/日）`,`1日1回100mg開始→翌日200mg→3日目400mg`,`1日3回 1回50mg開始→毎週50mg増量`,`1日1回0.1mg開始→半年後0.2mg`],[0],`痛風関節炎（発作）の急激な誘発を防ぐため、10mgから開始し2週後20mg、6週後40mgへと緩徐に増量します。`],
+  [96,2,2,`エパデールカプセル（イコサペント酸エチル）の高脂血症に対する標準的な用量・服薬タイミングはどれか。1つ選べ。`,[`1回600mg 1日3回 毎食直後（空腹時吸収低下のため）`,`1回600mg 1日3回 毎食直前（食前5分以内）`,`1回1800mg 1日1回 就寝前`,`1回100mg 1日1回 朝起床時`],[0],`高脂溶性のため空腹時投与では吸収が激減します。必ず1回600mgを1日3回毎食直後に服用します。`],
+  [97,2,2,`メナテトレノンカプセル（ビタミンK2製剤）の骨粗鬆症に対する標準的な用量・服薬タイミングはどれか。1つ選べ。`,[`1回15mg 1日3回 毎食後`,`1回45mg 1日1回 朝起床時`,`1回5mg 1日1回 就寝前`,`1回100mg 1日2回 朝・夕食前`],[0],`脂溶性ビタミンK2製剤であり吸収を高めるため1回15mgを1日3回毎食後に服用します（ワルファリン併用禁忌）。`],
+  [98,2,2,`グルファスト錠（ミチグリニドカルシウム）の糖尿病に対する標準的な用量・服薬タイミングはどれか。1つ選べ。`,[`1回10mg 1日3回 毎食直前（食事開始前5分以内）`,`1回10mg 1日3回 毎食後`,`1回50mg 1日1回 朝食後`,`1回100mg 1日1回 就寝前`],[0],`速効型インスリン分泌促進薬であり低血糖防止のため毎食直前（5分以内）に服用します。`],
+  [99,2,2,`ファスティック錠 / スターシス錠（ナテグリニド）の糖尿病に対する標準的な用量・服薬タイミングはどれか。1つ選べ。`,[`1回90mg 1日3回 毎食直前（10分以内）`,`1回90mg 1日3回 毎食後`,`1回500mg 1日1回 朝食後`,`1回10mg 1日1回 就寝前`],[0],`ナテグリニドも速効型インスリン分泌促進薬のため1回90mg 1日3回毎食直前（10分以内）に服用します。`],
+  [100,2,2,`セフゾンカプセル（セフジニル）の一般感染症に対する成人標準用量・用法はどれか。1つ選べ。`,[`通常成人1回100mg（力価）1日3回 毎食後`,`通常成人1回500mg（力価）1日1回 朝食後`,`通常成人1回200mg（力価）1日2回 朝・夕食後`,`通常成人1回1000mg（力価）1日1回 就寝前`],[0],`セフジニル（セフェム系）は通常成人1回100mg（力価）を1日3回毎食後に経口投与します。`],
+  [101,2,2,`ジスロマック錠（アジスロマイシン）の一般感染症に対する標準的な用量・投与日数はどれか。1つ選べ。`,[`1日1回500mg（力価）3日間のみ経口投与（合計1.5g）`,`1日3回 1回500mg（力価）14日間連続経口投与`,`1日1回100mg（力価）30日間連続経口投与`,`1日2回 1回1000mg（力価）1日のみ経口投与`],[0],`組織移行性と半減期が非常に長いため、1日1回500mgを3日間服用するだけで約7〜10日間抗菌作用が持続します。`],
+  [102,2,2,`クラビット錠（レボフロキサシン）の一般感染症に対する標準的な用量・用法はどれか。1つ選べ。`,[`1日1回500mg 朝食後（1日量を1回一括投与）`,`1回250mg 1日2回 朝・夕食後`,`1回100mg 1日3回 毎食後`,`1回50mg 1日4回 毎食後・就寝前`],[0],`ニューキノロン系は濃度依存性殺菌作用を示すため、耐性菌抑制と高い効果を得るため1日1回500mgを一括投与します。`],
+  [103,2,2,`バルトレックス錠（バラシクロビル塩酸塩）の単純疱疹に対する標準的な用量・投与日数はどれか。1つ選べ。`,[`1回500mg 1日2回 5日間経口投与`,`1回1000mg 1日3回 7日間経口投与`,`1回50mg 1日1回 30日間経口投与`,`1回2000mg 1日1回 1日のみ経口投与`],[0],`バラシクロビルの単純疱疹は「1回500mg 1日2回 5日間」です（帯状疱疹と明確に区別すること）。`],
+  [104,2,2,`バルトレックス錠（バラシクロビル塩酸塩）の帯状疱疹に対する標準的な用量・投与日数はどれか。1つ選べ。`,[`1回1000mg 1日3回 7日間経口投与`,`1回500mg 1日2回 5日間経口投与`,`1回100mg 1日1回 14日間経口投与`,`1回250mg 1日4回 28日間経口投与`],[0],`バラシクロビルの帯状疱疹は高用量の「1回1000mg 1日3回 7日間」経口投与します。`],
+  [105,2,2,`イトリゾールカプセル（イトラコナゾール）の爪白癬に対するパルス療法の標準的なスケジュールはどれか。1つ選べ。`,[`1回200mg 1日2回（1日400mg）食直後に1週間投与し、その後3週間休薬（これを3サイクル）`,`1回50mgを1日1回食前に3ヶ月間連続投与`,`1回1000mgを週1回朝起床時に1年間投与`,`1回10mgを1日3回毎食前に6ヶ月間投与`],[0],`爪組織への移行性・蓄積性が高いため、1週間投与＋3週間休薬を3サイクル繰り返すパルス療法を行います。`],
+  [106,2,2,`ブイフェンド錠（ボリコナゾール）の成人（体重40kg以上）に対する初日・2日目以降の標準用量および服薬タイミングはどれか。1つ選べ。`,[`初日1回300mg 1日2回 → 2日目以降1回150〜200mg 1日2回 食間（空腹時）`,`初日1回50mg 1日1回 → 2日目以降1回100mg 1日3回 毎食直後`,`初日1回1000mg 1日1回 → 2日目以降1回500mg 1日1回 就寝前`,`初日・2日目以降ともに一律1回10mg 1日1回 朝食後`],[0],`高脂肪食でAUCが低下するため「食間（空腹時）」に投与し、初日負荷投与後に維持量へ移行します。`],
+  [107,2,2,`タミフルカプセル（オセルタミビル）のインフルエンザ感染症治療に対する標準的な用量・投与期間はどれか。1つ選べ。`,[`1回75mg 1日2回 5日間経口投与`,`1回75mg 1日1回 14日間経口投与`,`1回300mg 1日3回 1日間単回経口投与`,`1回10mg 1日1回 1ヶ月間経口投与`],[0],`インフルエンザ治療には1回75mg 1日2回 5日間投与します（予防投与は1日1回7〜10日間）。`],
+  [108,2,2,`テオドール錠 / テオロング錠（テオフィリン徐放製剤）の気管支喘息に対する1日1回投与時の標準タイミングはどれか。1つ選べ。`,[`1日1回400mg 夕食後（明け方の喘息発作予防）`,`1日1回400mg 朝食後`,`1日1回400mg 食前1時間前`,`1日1回400mg 昼食後`],[0],`夜間から早朝にかけて悪化しやすい喘息発作を予防するため、1日1回投与時は「夕食後」に服用します。`],
+  [109,2,2,`マイスリー錠（ゾルピデム酒石酸塩）の不眠症に対する標準的な用量・服薬タイミングはどれか。1つ選べ。`,[`1回5〜10mg 1日1回 就寝直前`,`1回50mg 1日3回 毎食後`,`1回100mg 1日1回 朝食後`,`1回1mg 1日2回 朝・夕食前`],[0],`超短時間型であり入眠後の行動異常・転倒防止のため「就寝直前」（高齢者は5mg開始・上限10mg）に服用します。`],
+  [110,2,2,`ハルシオン錠（トリアゾラム）の不眠症に対する標準的な用量・服薬タイミングはどれか。1つ選べ。`,[`通常成人1回0.25mg 1日1回 就寝前`,`通常成人1回5mg 1日3回 毎食後`,`通常成人1回50mg 1日1回 朝食後`,`通常成人1回10mg 1日2回 朝・夕食後`],[0],`超短時間型ベンゾジアゼピン系であり通常成人1回0.25mgを1日1回就寝前に服用します。`],
+  [111,2,2,`デパス錠（エチゾラム）を睡眠障害に用いる場合の標準的な用量・高齢者の最高用量制限はどれか。1つ選べ。`,[`通常成人1日1〜3mg 就寝前（高齢者は1日最高1.5mgまで）`,`通常成人1日50mg 毎食後（高齢者は1日最高100mgまで）`,`通常成人1日100mg 朝食後（高齢者は1日最高200mgまで）`,`通常成人1日0.1mg 就寝前（高齢者は1日最高0.5mgまで）`],[0],`エチゾラムを睡眠障害に用いる場合、成人1〜3mg就寝前ですが高齢者は1日1.5mgまでに制限されます。`],
+  [112,2,2,`ルネスタ錠（エスゾピクロン）の不眠症に対する標準用量・高齢者の開始用量はどれか。1つ選べ。`,[`通常成人1回2mg 就寝前（高齢者は1回1mgから開始、最高2mg）`,`通常成人1回20mg 朝食後（高齢者は1回10mg開始）`,`通常成人1回0.1mg 毎食後（高齢者は0.05mg開始）`,`通常成人1回100mg 就寝前（高齢者は50mg開始）`],[0],`エスゾピクロンは成人1回2mg就寝前（最高3mg）、高齢者は1回1mgから開始し最高2mgまでです。`],
+  [113,2,2,`サイレース錠（フルニトラゼパム）の不眠症に対する標準用量・高齢者の最高用量制限はどれか。1つ選べ。`,[`通常成人1回0.5〜2mg 就寝前（高齢者は1回最高1mgまで）`,`通常成人1回10〜20mg 朝食後（最高10mgまで）`,`通常成人1回100mg 毎食後（最高50mgまで）`,`通常成人1回0.01mg 就寝前（最高0.05mgまで）`],[0],`フルニトラゼパムは成人1回0.5〜2mg就寝前、高齢者は1回1mgまでに制限されています。`],
+  [114,2,2,`アリセプト錠 / D錠（ドネペジル塩酸塩）のアルツハイマー型認知症に対する標準開始用量・増量規定はどれか。1つ選べ。`,[`1日1回3mgより開始し、1〜2週間後に5mgへ増量`,`1日1回20mgより開始し翌日に50mgへ増量`,`1日3回 1回100mgより開始し半年後に200mgへ増量`,`1日1回0.1mgより開始し1ヶ月後に0.2mgへ増量`],[0],`3mg/日は消化器副作用防止の開始用量であり、1〜2週間後に有効維持量5mg/日へ増量します。`],
+  [115,2,2,`ラミクタール錠（ラモトリギン）をバルプロ酸ナトリウム併用下で投与開始する際の標準的な用量・用法はどれか。1つ選べ。`,[`初期2週間は1回25mgを隔日1回 朝食後投与（皮膚障害防止のため厳格漸増）`,`初日から1回200mgを1日3回 毎食後投与`,`初日から1回500mgを1日1回 就寝前投与`,`初日一括1000mg単回静注投与`],[0],`バルプロ酸併用でラモトリギン血中濃度が約2倍に上昇するため、SJS/TEN防止のため初期2週間は25mgを隔日1回から厳格に漸増します。`],
+  [116,2,2,`ボルタレン錠（ジクロフェナクナトリウム）の関節リウマチ等に対する標準1日用量・分割回数はどれか。1つ選べ。`,[`通常成人1日量75〜100mgを原則1日3回に分け経口投与（空腹時回避）`,`通常成人1日量1000mgを1日1回朝起床時一括投与`,`通常成人1日量5mgを1日2回朝・夕食前投与`,`通常成人1日量500mgを1日4回毎食後・就寝前投与`],[0],`ジクロフェナクは1日量75〜100mgを原則1日3回に分服し、胃粘膜障害予防のため空腹時投与を避けます。`],
+  [117,2,2,`TS-1カプセル / 配合OD錠（テガフール・ギメラシル・オテラシル）の標準1コーススケジュールはどれか。1つ選べ。`,[`1日2回 朝・夕食後 28日間連日経口投与し、その後14日間休薬（1コース42日）`,`1日1回 就寝前 7日間連日投与し21日間休薬`,`1日3回 毎食直前 365日間連続投与`,`週1回 朝起床時のみ投与し6日間休薬`],[0],`TS-1の標準レジメンは28日間連日投与＋14日間休薬の42日サイクルです（休薬期間厳守）。`],
+  [118,2,2,`タシグナカプセル（ニロチニブ）の慢性骨髄性白血病に対する標準的な服薬タイミングはどれか。1つ選べ。`,[`食事1時間以上前または食後2時間以降（空腹時）1日2回 12時間毎`,`毎食直後 1日3回`,`毎食直前 1日3回`,`朝起床時 コップ1杯の水で服用`],[0],`食後投与によりAUCが急上昇しQT延長の危険が高まるため、厳格な空腹時（食前1時間以上または食後2時間以降）に服用します。`],
+  [119,2,2,`ザイティガ錠（アビラテロン酢酸エステル）の前立腺がんに対する標準用量・併用必須薬剤・タイミングはどれか。1つ選べ。`,[`1日1回1000mg 空腹時経口投与（プレドニゾロン併用必須）`,`1日3回 1回100mg 毎食直後経口投与（インスリン併用必須）`,`1日2回 1回500mg 朝・夕食後経口投与（ワルファリン併用必須）`,`1日1回10mg 朝起床時経口投与（ボグリボース併用必須）`],[0],`食後投与で血中濃度が著増するため空腹時（食事1時間以上前〜食後2時間以降）に1000mgを1日1回服用し、低K血症等防止のためプレドニゾロン併用が必須です。`],
+  [120,2,2,`グリベック錠（イマチニブ）の慢性骨髄性白血病慢性期に対する標準用量・服薬タイミングはどれか。1つ選べ。`,[`1日1回400mg 食後に多めの水で経口投与（消化管障害防止）`,`1日1回400mg 食前空腹時`,`1日3回 1回1000mg 毎食直前`,`1日1回10mg 就寝前`],[0],`消化管刺激を軽減するため、1日1回400mgを「食後に多めの水」で経口投与します。`],
+  [121,2,2,`イレッサ錠（ゲフィチニブ）の非小細胞肺がんに対する標準的な用量・用法はどれか。1つ選べ。`,[`通常成人1回250mgを1日1回経口投与`,`通常成人1回2500mgを1日3回毎食後経口投与`,`通常成人1回10mgを1日2回朝・夕食前経口投与`,`通常成人1回0.5mgを週1回朝起床時経口投与`],[0],`ゲフィチニブは通常成人1回250mgを1日1回経口投与します（食事の影響は小さい）。`],
+  [122,2,2,`ジオトリフ錠（アファチニブ）の非小細胞肺がんに対する標準用量・服薬タイミングはどれか。1つ選べ。`,[`通常成人1回40mgを1日1回 食事1時間前から食後3時間までを避けた空腹時に経口投与`,`通常成人1回400mgを1日3回 毎食直後に経口投与`,`通常成人1回5mgを1日2回 朝・夕食後に経口投与`,`通常成人1回100mgを1日1回 就寝前に経口投与`],[0],`食事により血中濃度が大きく変動するため、食前1時間〜食後3時間を避けた空腹時に1日1回40mgを服用します。`],
+  [123,2,2,`タグリッソ錠（オシメルチニブ）の非小細胞肺がん術後補助療法での最大投与期間制限はどれか。1つ選べ。`,[`1回80mgを1日1回経口投与（術後補助療法は最長36カ月間まで）`,`1回800mgを1日3回（最長1週間まで）`,`1回10mgを1日2回（最長10年間まで）`,`1回0.5mgを週1回（一生涯）`],[0],`オシメルチニブは1日1回80mgで、EGFR遺伝子変異陽性の術後補助療法における投与期間は最長36カ月間です。`],
+  [124,2,2,`ノルバデックス錠（タモキシフェン）の乳がんに対する標準的な用量・用法はどれか。1つ選べ。`,[`通常成人1回20mgを1日1回経口投与`,`通常成人1回200mgを1日3回毎食後経口投与`,`通常成人1回2mgを1日2回朝・夕食直前経口投与`,`通常成人1回500mgを週1回朝起床時経口投与`],[0],`抗エストロゲン薬タモキシフェンは通常成人1回20mgを1日1回経口投与します（CYP2D6で活性化）。`],
+  [125,2,2,`レカンビ点滴静注（レカネマブ）のアルツハイマー病によるMCI・軽度認知症に対する標準用量・間隔はどれか。1つ選べ。`,[`10mg/kgを2週間に1回 約1時間かけて点滴静注`,`100mg/kgを毎日1回 24時間持続点滴`,`1mg/kgを月1回 皮下注射`,`500mg/kgを週3回 筋肉内注射`],[0],`抗アミロイドβ抗体レカネマブは10mg/kgを2週間に1回、約1時間かけて点滴静注します（ARIAに注意）。`],
+  [126,2,2,`ケサンラ点滴静注（ドナネマブ）のアルツハイマー病に対する初回〜4回目以降の投与ステップ（4週間隔）はどれか。1つ選べ。`,[`初回350mg→2回目700mg→3回目1050mg→4回目以降1400mg（4週間隔）`,`初回1400mg→2回目1050mg→3回目700mg→4回目以降350mg（毎日）`,`初回10mg固定（12時間毎）`,`初回〜4回目以降一律5000mg固定（週1回）`],[0],`ドナネマブはARIAリスク軽減のため4週間隔で350mg→700mg→1050mg→1400mgと段階的に増量します。`],
+  [127,2,2,`ベージニオ錠（アベマシクリブ）の乳がんに対する標準的な用量・用法はどれか。1つ選べ。`,[`1日2回 1回150mg 朝・夕食後経口投与`,`1日1回 1500mg 朝食前経口投与`,`1日3回 1回15mg 毎食直前経口投与`,`1日1回 1.5mg 就寝前経口投与`],[0],`CDK4/6阻害薬アベマシクリブは通常1回150mgを1日2回朝・夕食後（内分泌療法併用時）等に連日経口投与します。`],
+  [128,2,2,`オプジーボ点滴静注（ニボルマブ）の悪性腫瘍に対する標準的な単独投与量・投与間隔はどれか。1つ選べ。`,[`240mgを2週間に1回（または480mgを4週間に1回）点滴静注`,`10mgを毎日1回点滴静注`,`5000mgを週3回静注`,`1mgを半年に1回皮下注射`],[0],`抗PD-1抗体ニボルマブ単独投与は240mgを2週間隔、または480mgを4週間隔で点滴静注します。`],
+  [129,2,2,`キイトルーダ点滴静注（ペムブロリズマブ）の悪性腫瘍に対する標準的な単独投与量・投与間隔はどれか。1つ選べ。`,[`200mgを3週間に1回（または400mgを6週間に1回）点滴静注`,`20mgを毎日1回点滴静注`,`2000mgを12時間毎に点滴静注`,`5mgを週1回筋肉内注射`],[0],`ペムブロリズマブ単独投与は200mgを3週間隔、または400mgを6週間隔で点滴静注します。`],
+  [130,2,2,`フォサマック錠 / ボナロン錠（アレンドロン酸）の5mg錠（連日）および35mg錠（週1回）の標準的な服用方法はどれか。1つ選べ。`,[`5mgは毎朝起床時/35mgは週1回朝起床時に水約180mLで服用し、30分横にならず飲食禁止`,`5mg・35mgともに毎夕食後にお茶・牛乳で服用し直ちに就寝`,`5mgは毎食直前/35mgは毎食直後にジュースで溶かし服用`,`5mg・35mgともに口中で噛み砕いて服用`],[0],`5mgは毎日朝起床時、35mgは週1回朝起床時にコップ1杯の水で服用し、30分間横にならず飲食や他剤を避けます。`],
+  [131,2,2,`プレドニン錠（プレドニゾロン）を分割投与する場合のサーカディアンリズムに合わせた用量設計はどれか。1つ選べ。`,[`内因性分泌（朝高・夕低）に合わせ「朝方を多く、昼・夕と減らす（例：朝2錠、昼1錠）」`,`内因性分泌に反して「夕食後・就寝前に最も多く」投与する`,`24時間一律均等に6時間おきに厳密同量投与する`,`就寝前のみに全量一括投与する`],[0],`生体内の副腎皮質ホルモン分泌リズムに合わせ、朝の割合を多くしてHPA軸抑制と不眠副作用を軽減します。`],
+  [132,2,2,`リウマトレックスカプセル（メトトレキサート）の関節リウマチに対する標準的な週単位用量・投与サイクルはどれか。1つ選べ。`,[`週6mg（最大16mg/週）を1〜2日間に1〜3回（12時間間隔）分割服用後、残り5〜6日間は完全休薬`,`1日1回100mgを365日毎日連続服用`,`1日3回毎食後休まず連続服用`,`1ヶ月に1回500mgを1回のみ服用`],[0],`週1回の投与サイクル（1〜2日間で12時間おきに分割服用し、残り5〜6日間休薬）を厳守します。連日服用は致死的骨髄抑制を招きます。`],
+  [133,2,2,`フォリアミン錠（葉酸）をメトトレキサート（MTX）の副作用予防目的で併用する場合の投与タイミングはどれか。1つ選べ。`,[`メトトレキサート最終投与後24〜48時間後に1日1回5mg（週1回）投与`,`メトトレキサートと全く同時に1日3回連続投与`,`メトトレキサート投与1週間前に100mg単回投与`,`休薬期間が終わった直後の服薬日に同時投与`],[0],`MTXの抗リウマチ効果を妨げないよう、MTX最終投与から24〜48時間後に葉酸5mgを週1回投与します。`],
+  [134,2,2,`アレロック錠（オロパタジン塩酸塩）のアレルギー性疾患に対する標準的な用量・服薬タイミングはどれか。1つ選べ。`,[`通常成人1回5mg 1日2回 朝及び就寝前`,`通常成人1回50mg 1日3回 毎食後`,`通常成人1回100mg 1日1回 昼食後`,`通常成人1回0.5mg 1日4回 毎食後・就寝前`],[0],`第2世代抗ヒスタミン薬オロパタジンは通常成人1回5mgを1日2回「朝及び就寝前」に服用します。`],
+  [135,2,2,`プロトピック軟膏（タクロリムス水和物）のアトピー性皮膚炎に対する1回あたりの塗布量上限はどれか。1つ選べ。`,[`通常成人1日1〜2回適量塗布（1回あたりの塗布量は5gまで）`,`通常成人1日10回塗布（1回50gまで）`,`通常成人1日1回患部に100g塗布`,`通常成人1日5回全身に500g塗布`],[0],`全身吸収による副作用防止のため、成人用0.1%製剤の1回塗布量上限は5gと定められています。`],
+  [136,2,2,`チラージンS錠（レボチロキシンナトリウム）の甲状腺機能低下症に対する標準的な開始量・維持量の単位はどれか。1つ選べ。`,[`通常成人1日1回25〜400µg 朝食後（開始量25〜100µg/日）`,`通常成人1日1回25〜400mg 朝食後`,`通常成人1日1回25〜400g 朝食後`,`通常成人1日3回 1回100g 毎食後`],[0],`単位は「µg（マイクログラム）」です。開始量25〜100µg/日、維持量100〜400µg/日を1日1回投与します。`],
+  [137,2,7,`薬局製剤である葛根湯の大人1日量の調製（煎じ方）および服薬タイミングはどれか。1つ選べ。`,[`全量25gに水約500mLを加え半量（約250mL）まで煎じ詰め、1日3回食間に温服`,`全量25gを銅鍋で焦げるまで炒め1日1回就寝前冷服`,`全量25gを噛み砕きジュースで1日10回服用`,`全量25gに水50Lを加え沸騰させ1日1回朝起床時服`],[0],`土瓶や耐熱ガラス容器を用いて水500mLから半量まで煎じ詰め、かすを除いて1日3回食間（空腹時）に温服します。`],
+  [138,2,5,`キャンサダス点滴静注（カスポファンギン）の真菌感染症に対する初日・2日目以降の標準投与量はどれか。1つ選べ。`,[`初日70mg負荷投与 → 2日目以降1日1回50mg維持投与`,`初日10mg → 2日目以降500mg維持投与`,`初日1000mg → 2日目以降2000mg維持投与`,`初日・2日目以降ともに一律1日1回5mg固定`],[0],`組織分布容積が大きいため初日70mgの負荷投与（Loading dose）を行い、2日目以降は1日1回50mgで維持します。`],
+  [139,2,5,`タゴシッド点滴静注（テイコプラニン）のMRSA感染症に対する初日（〜2日目）の標準投与法はどれか。1つ選べ。`,[`初日（または初日・2日目）に1回400〜800mgを1日2回負荷投与し、以降1日1回維持投与`,`初日は負荷投与を行わず10mgを1日1回のみ投与`,`初日から1回2000mgを1日4回持続点滴`,`初日・維持期ともに一律1回1mgを2週間に1回投与`],[0],`Vdが極めて大きく血中濃度が立ち上がりにくいため、初日〜2日目に1日2回の負荷投与を行い早期に有効トラフ濃度へ到達させます。`],
+  [140,2,5,`塩化カリウム注射液（KCLキット等）の投与制限（濃度・速度・禁忌手技）として正しいものはどれか。1つ選べ。`,[`補液中K+濃度40mEq/L以下に希釈・速度20mEq/hr以下で点滴（原液の急速静注は絶対禁忌）`,`原液のままシリンジで急速静注する`,`補液中K+濃度1000mEq/L以上・速度500mEq/hr以上で投与`,`水道水で原液を希釈し皮下注射する`],[0],`KCl注射液は濃度40mEq/L以下・速度20mEq/hr以下を厳守し、原液急速静注は心停止を招くため絶対禁忌です。`],
+  [141,2,5,`バンコマイシン塩酸塩点滴静注（VCM）の急速静注防止のための点滴時間制限はどれか。1つ選べ。`,[`ヒスタミン遊離によるレッドマン症候群を防ぐため「60分以上」かけて点滴静注する`,`10秒以内に急速ワンショット静注する`,`24時間連続で全量を皮下注射する`,`点滴時間は無制限で1秒で投与してよい`],[0],`急速静注で肥満細胞からのヒスタミン遊離によるレッドマン症候群（紅斑・血圧低下）が起こるため、60分以上かけて点滴します。`],
+  [142,2,5,`高カロリー輸液（TPN・ハイカリック等）施行時にアシドーシス防止のため必ず併用すべきビタミンはどれか。1つ選べ。`,[`ビタミンB1（チアミン）`,`ビタミンC（アスコルビン酸）`,`ビタミンD`,`ビタミンK2`],[0],`糖代謝（ピルビン酸デヒドロゲナーゼ）の補酵素であるビタミンB1欠乏により重篤な乳酸アシドーシスが発現するため併用必須です。`],
+  [143,2,4,`高齢者におけるハルシオン（トリアゾラム）の最高用量制限として正しいものはどれか。1つ選べ。`,[`1回0.125〜0.25mgまで（成人高度不眠最大0.5mgに対し制限）`,`1回100mgまで`,`1回50mgまで`,`1回10mgまで`],[0],`高齢者ではクリアランス低下と感受性亢進のため1回0.125〜0.25mgまでに制限されます。`],
+  [144,2,4,`高齢者におけるサイレース（フルニトラゼパム）の最高用量制限として正しいものはどれか。1つ選べ。`,[`1回1mgまで（成人最大量2mgに対し制限）`,`1回10mgまで`,`1回50mgまで`,`1回100mgまで`],[0],`フルニトラゼパムは高齢者では1回1mgまでと厳格に制限されています。`],
+  [145,2,4,`高齢者におけるトレドミン（ミルナシプラン）の標準開始量・最高用量制限はどれか。1つ選べ。`,[`初期1日25mgより開始し、最高1日60mgまで（成人最大100mg/日に対し制限）`,`初期1日500mg開始・最高2000mgまで`,`初期1日100mg開始・最高500mgまで`,`初期1日5mg開始・最高10mgまで`],[0],`SNRIのミルナシプランは腎排泄性が高いため、高齢者では初期25mg/日、最高60mg/日に制限されます。`],
+  [146,2,4,`1歳以上の小児に対する成人用量に基づく小児薬用量算定式（Augsberger式）として正しいものはどれか。1つ選べ。`,[`小児薬用量＝成人用量×(年齢×4＋20)/100`,`小児薬用量＝成人用量×年齢/(12＋年齢)`,`小児薬用量＝成人用量×体重kg/1000`,`小児薬用量＝成人用量×身長cm/500`],[0],`Augsberger II式は「(年齢×4＋20)/100×成人用量」です（Young式は年齢/(年齢+12)）。`],
+  [147,2,4,`小児科領域におけるアセトアミノフェン（カロナール）の解熱・鎮痛に対する1回最大用量・1日最大用量はどれか。1つ選べ。`,[`1回最大用量500mg・1日最大用量1500mg（体重算定値でも成人量非超過）`,`1回最大用量2000mg・1日最大用量8000mg`,`1回最大用量50mg・1日最大用量150mg`,`1回最大用量100mg・1日最大用量300mg`],[0],`小児科領域のアセトアミノフェンは1回10〜15mg/kg、1回最大500mg、1日最大60mg/kgかつ1500mgまでです。`],
+  [148,2,4,`クラビット錠（レボフロキサシン500mg）のCcr 20〜50 mL/minの腎機能低下患者に対する推奨投与法はどれか。1つ選べ。`,[`初日500mgを1回、2日目以降250mgを1日に1回投与`,`初日500mgを1回、3日目以降250mgを2日に1回投与`,`初日から1回500mgを1日3回毎食後投与`,`減量不要で500mgを1日2回投与`],[0],`Ccr 20〜50 mL/minでは初回負荷500mg、2日目以降250mg 1日1回（Ccr<20では48時間毎250mg）に減量します。`],
+  [149,2,4,`ガスター錠（ファモチジン）のCcr 30 mL/min以下の重度腎機能障害患者に対する目安投与法（1日20mg基準時）はどれか。1つ選べ。`,[`1回20mgを2〜3日に1回（または1回10mgを1日1回）`,`1回40mgを1日2回朝・夕食後`,`1回100mgを毎食後（1日3回）`,`減量不要で20mg 1日2回投与`],[0],`腎排泄率が極めて高いため、Ccr≦30では血中濃度上昇による中枢神経障害（錯乱等）を防ぐため2〜3日に1回20mg等に減量します。`],
+  [150,2,4,`男性患者（身長165cm、実体重75kg、BMI 27.5肥満）におけるCcr算定用理想体重（IBW）計算値はどれか。1つ選べ。`,[`63.8 kg（IBW＝50＋2.3×(165−150)/2.5）`,`75.0 kg（実体重をそのまま使用）`,`40.0 kg`,`100.0 kg`],[0],`肥満患者では脂肪がクレアチニンを産生しないため実体重を使うとCcrを過大評価します。男性IBW＝50＋2.3×(165−150)/2.5＝63.8 kgを用います。`],
+  [151,2,4,`女性患者（身長155cm）における理想体重（IBW）計算値として正しいものはどれか。1つ選べ。`,[`50.1 kg（女性IBW＝45.5＋2.3×(155−150)/2.5）`,`70.0 kg`,`30.0 kg`,`10.0 kg`],[0],`女性IBW＝45.5＋2.3×(155−150)/2.5＝45.5＋4.6＝50.1 kgとなります。`],
+  [152,2,4,`Giusti-Hayton法における腎機能低下時の補正係数Gの計算式として正しいものはどれか。1つ選べ。`,[`G＝1−fu×(1−Ccr'/100)`,`G＝fu×Ccr'×100`,`G＝1＋fu/Ccr'`,`G＝Ccr'/fu`],[0],`補正係数G＝1−fu×(1−Ccr'/100)です（fu：尿中未変化体排泄率）。Dose'＝Dose×G、τ'＝τ/Gとなります。`],
+  [153,2,4,`バンコマイシン（VCM）のTDMにおいて推奨される有効性評価指標およびトラフ上限値はどれか。1つ選べ。`,[`有効性指標：AUC/MIC（400〜600）・トラフ値：20 µg/mL超過で腎障害リスク増大`,`有効性指標：Cmax（1000 µg/mL以上）・トラフ値：0 µg/mL固定`,`有効性指標：半減期T1/2（100時間以上）・トラフ値：500 µg/mL`,`有効性指標：尿中排泄率（0%）・トラフ値：100 µg/mL`],[0],`ガイドライン推奨指標はAUC/MIC（400〜600）、トラフ値＞20µg/mL継続で腎障害・耳毒性リスクが増大します。`],
+  [154,2,6,`「フェニトイン（散剤）1日180mg【原薬量】 1日3回毎食後 7日分」に対し、アレビアチン散10%（100mg/g）の1日秤量値および7日分全量はどれか。1つ選べ。`,[`1日秤量値1.8g・7日分全量12.6g`,`1日秤量値18g・7日分全量126g`,`1日秤量値0.18g・7日分全量1.26g`,`1日秤量値180g・7日分全量1260g`],[0],`10%散（100mg/g）なので180mg/日÷0.1＝1.8g/日。7日分全量＝1.8×7＝12.6gです。`],
+  [155,2,6,`「ジゴキシン散0.1% 1日0.05mg【原薬量】 1日1回朝食後 30日分」に対し、1日量0.5g（30日分15g）になるよう乳糖で賦形する場合に必要な乳糖の量はどれか。1つ選べ。`,[`ジゴキシン散0.1% 30日分1.5g＋賦形乳糖13.5g（合計15.0g）`,`ジゴキシン散0.1% 30日分15g＋賦形乳糖150g`,`ジゴキシン散0.1% 30日分0.15g＋賦形乳糖1.35g`,`賦形不要で原末0.05mgを直接交付`],[0],`0.05mg/日は0.1%散（1mg/g）で0.05g/日、30日分で1.5g。目標15.0g−1.5g＝乳糖13.5gが必要です。`],
+  [156,2,6,`「ポララミンシロップ0.4mg/mL 1日3mg 1日3回毎食後 3日分」に対し、1回服薬量を整数3mL（1日9mL）に加水調整する場合に必要な水道水全量はどれか。1つ選べ。`,[`ポララミンシロップ全量22.5mL＋水道水全量4.5mL（合計27.0mL）`,`シロップ2.25mL＋水0.45mL`,`シロップ225mL＋水45mL`,`加水禁止で原液0.01mLを滴下`],[0],`1日原液＝3mg÷0.4mg/mL＝7.5mL/日（3日分22.5mL）。目標全量9mL×3日＝27mLより加水量＝27−22.5＝4.5mLです。`],
+  [157,2,6,`一包化調剤（ODP）を実施する際、一包化から除外して別包管理すべき薬剤の組み合わせはどれか。1つ選べ。`,[`吸湿性が著しい薬剤（バルプロ酸Na等）や自己調整薬（下剤・睡眠薬等）`,`普通の素錠やフィルムコーティング錠全種類`,`ビタミン剤や消化酵素剤全種類`,`1日1回朝食後服用の高血圧症治療薬全種類`],[0],`バルプロ酸Na等の吸湿性薬、光不安定薬、患者が体調で調節する下剤や頓服・睡眠薬は別包とします。`],
+  [158,2,6,`簡易懸濁法の手技（温湯温度・放置時間）および原則【非適応】となる製剤として正しいものはどれか。1つ選べ。`,[`約55℃の温湯20mLで10分放置崩壊（徐放性製剤や腸溶性製剤は【非適応】）`,`100℃の熱湯100mLで2時間煮沸（すべての徐放錠が適応）`,`0℃の氷水1Lで24時間放置（全ての抗がん薬が適応）`,`アルコール100mLで直接溶解（全ての腸溶錠が適応）`],[0],`約55℃温湯20mLに投入し10分間放置崩壊させます。徐放性・腸溶性製剤は構造破壊の危険があるため非適応です。`],
+  [159,2,2,`ベセルナクリーム（イミキモド）の尖圭コンジローマに対する標準的な用法・洗い流し制限はどれか。1つ選べ。`,[`週3回 就寝前に塗布し、塗布後6〜10時間後に石鹸と水で洗い流す`,`毎日10回塗布し洗わずに放置`,`月1回 朝起床時に全身へ塗布`,`1日5回 口腔内に塗布して飲み込む`],[0],`過剰な局所皮膚反応を防ぐため週3回就寝前に塗布し、6〜10時間後に石鹸と水またはぬるま湯で洗い流します。`],
+  [160,2,2,`キサラタン点眼液（ラタノプロスト）の緑内障に対する標準的な用量・点眼回数はどれか。1つ選べ。`,[`1日1回1滴点眼（頻回点眼はかえって眼圧降下作用が減弱）`,`1日10回 1回10滴点眼`,`1日3回 毎食後両眼に塗布`,`週1回 1滴点眼`],[0],`プロスタグランジン関連点眼薬は1日1回1滴が原則で、頻回点眼すると眼圧降下作用が減弱します。`],
+  [161,2,2,`チモプトール点眼液（チモロールマレイン酸塩）の緑内障に対する標準用量・点眼回数および注意点はどれか。1つ選べ。`,[`1日2回 1回1滴点眼（全身吸収による徐脈・喘息発作誘発に注意）`,`1日20回 1回5滴点眼`,`1日1回 就寝前に飲む`,`1日5回 耳穴に滴下する`],[0],`β遮断点眼薬は1日2回1滴点眼（持続型は1日1回）。鼻涙管からの全身吸収による徐脈や気管支喘息発作に注意が必要です。`],
+  [162,2,2,`クラビット点眼液（レボフロキサシン）の細菌性結膜炎に対する標準的な点眼回数はどれか。1つ選べ。`,[`1日3回 1回1滴点眼`,`1日100回 1回10滴点眼`,`週1回 1滴点眼`,`1日1回 就寝前に飲む`],[0],`レボフロキサシン点眼液は通常1回1滴を1日3回点眼します。`],
+  [163,2,2,`ヒルドイドソフト軟膏（ヘパリン類似物質）の皮ふ乾燥症に対する標準的な塗布回数はどれか。1つ選べ。`,[`1日1〜数回 患部に適量を塗布`,`年1回 1gのみ塗布`,`1日100回 連続擦り込み`,`1日1回 飲み薬として水で服用`],[0],`保湿・血行促進薬ヘパリン類似物質は通常1日1〜数回患部に適量を塗布します。`],
+  [164,2,7,`薬局製剤（薬局製造販売医薬品）の製造販売業許可および製造業許可の更新期間はどれか。1つ選べ。`,[`薬局ごとに6年ごとに更新を受ける`,`薬局ごとに100年ごとに更新を受ける`,`薬局ごとに1か月ごとに更新を受ける`,`一度許可を受ければ永久に更新不要`],[0],`薬局製剤の製造販売業・製造業許可は薬局ごとに「6年ごと」に更新を受けます。`],
+  [165,2,7,`病院における特殊院内製剤を臨床使用する際の必須手続きとして正しいものはどれか。1つ選べ。`,[`院内倫理審査委員会の承認および患者へのインフォームド・コンセント（IC）獲得`,`厚生労働大臣への直接手紙提出`,`市役所での住民投票手続き`,`手続きは一切不要で医師が自由に投与`],[0],`特殊院内製剤は安全性・倫理性担保のため院内倫理審査委員会の承認と患者への説明・同意（IC）が必須です。`],
+  [166,2,1,`調剤時残薬調整加算の算定要件として、患者の残薬解消のため処方医へ疑義照会・減量提案を行った場合に算定できる点数はどれか。1つ選べ。`,[`調剤時残薬調整加算（50点）`,`麻薬調剤加算（1000点）`,`無菌製剤処理加算（500点）`,`時間外加算（200点）`],[0],`残薬を確認し処方医へ疑義照会・減量等の処方変更が行われた場合、調剤時残薬調整加算（50点）を算定できます。`],
+  [167,2,1,`処方箋に一般名（例：【般】アムロジピン錠5mg）で記載されている場合の調剤ルールとして正しいものはどれか。1つ選べ。`,[`先発医薬品・後発医薬品のいずれであっても薬剤師が選択して調剤できる`,`必ず一番高額な先発医薬品しか調剤してはならない`,`必ず輸入医薬品しか調剤してはならない`,`一般名処方は無効処方箋であり調剤してはならない`],[0],`一般名処方では変更不可指定がない限り、患者と相談のうえ先発品・後発品のいずれでも薬剤師が選択調剤できます。`],
+  [168,2,1,`麻薬処方箋の記載監査において、法律上【記載必須項目に含まれない】（欠落していても疑義照会不要）項目はどれか。1つ選べ。`,[`麻薬を施用する理由（傷病名・疾患名）`,`麻薬施用者免許番号`,`患者の氏名および住所`,`処方医が所属する医療機関の名称および所在地`],[0],`麻薬処方箋では免許番号・患者氏名住所・施設名所在地・署名（または記名押印）は必須ですが、傷病名は記載不要です。`],
+
+  // === FILE 3: 禁忌・副作用100問 (100問, ○×判定ベース) ===
+  [169,3,3,`アミオダロンは消失半減期が19〜53日と極めて長く、減量・中止後も副作用がすぐには消失しない点に注意を要する。`,null,[0],`【○】半減期19〜53日と極めて長く脂肪組織等に蓄積するため、休薬後も副作用が持続するおそれがあります。`],
+  [170,3,3,`アミオダロンの最重要副作用は致死的な間質性肺炎・肺線維症であり、ヨウ素由来による甲状腺機能異常や角膜沈着にも注意が必要である。`,null,[0],`【○】致死的な間質性肺炎や肺線維症のほか、ヨウ素含有による甲状腺機能異常・角膜沈着が代表的副作用です。`],
+  [171,3,3,`カルベジロールは非選択的β遮断薬であり、β2受容体遮断により気管支平滑筋を収縮させるため気管支喘息患者への投与は禁忌である。`,null,[0],`【○】β2遮断作用による気管支痙攣・喘息発作誘発のため気管支喘息患者には禁忌です。`],
+  [172,3,3,`カルベジロールなどのβ遮断薬は、高度な徐脈や非代償性心不全のある患者にも積極的に投与してよい。`,null,[1],`【×】高度な徐脈や非代償性心不全のある患者には心機能を過度に抑制するため【禁忌】です。`],
+  [173,3,3,`フロセミド（ループ利尿薬）は、無尿の患者であっても利尿効果を期待して問題なく投与できる。`,null,[1],`【×】無尿の患者には利尿反応が得られず薬剤蓄積・中毒や電解質異常を起こすため【禁忌】です。`],
+  [174,3,3,`フロセミドはヘンレ係蹄太い上行脚のNa+-K+-2Cl-共輸送体を阻害し、低カリウム血症、脱水、高尿酸血症を引き起こすことがある。`,null,[0],`【○】K+排泄促進による低K血症や体液減少による高尿酸血症・脱水に注意が必要です。`],
+  [175,3,3,`ジソピラミドは強い抗コリン作用を有するため、緑内障および前立腺肥大症（尿閉傾向）のある患者には禁忌である。`,null,[0],`【○】抗コリン作用による眼圧上昇や排尿困難悪化を招くため緑内障・尿閉患者に禁忌です。`],
+  [176,3,3,`ビタミンK2（メナテトレノン）はワルファリンの抗凝固作用を増強するため出血リスクに注意しながら併用する。`,null,[1],`【×】ビタミンK2はワルファリンの抗凝固作用に拮抗し効果を減弱させるため【併用禁忌】です。`],
+  [177,3,3,`イグラチモドやミコナゾール（外用・ゲル含む）はワルファリンの代謝を著しく阻害してINRを異常上昇させるため併用禁忌である。`,null,[0],`【○】ワルファリンの作用を著しく増強し重篤な出血を招くため併用禁忌です。`],
+  [178,3,3,`カペシタビンとワルファリンの併用による抗凝固作用増強で死亡例が報告されており、定期的な凝固能検査（INR）の実施が警告されている。`,null,[0],`【○】添付文書【警告】欄にワルファリン併用による重篤な出血・INR定期確認が明記されています。`],
+  [179,3,3,`ダビガトラン（プラザキサ）は主として腎排泄型であるため、高度腎障害患者では血中濃度が急昇し禁忌である。`,null,[0],`【○】未変化体腎排泄率約80%のため、高度腎障害（Ccr＜30 mL/min）患者には禁忌です。`],
+  [180,3,3,`イトラコナゾールはP糖タンパク質を強力に阻害しダビガトランの消化管吸収を激増させるため併用禁忌である。`,null,[0],`【○】イトラコナゾール経口剤との併用によりダビガトラン血中濃度が著しく上昇し出血リスクが高まるため併用禁忌です。`],
+  [181,3,3,`DOAC（直接経口抗凝固薬）全般において、消化管出血や脳出血等の重篤な出血発現リスクがあり定期検査と出血症状の指導が必要である。`,null,[0],`【○】全ての抗凝固薬で重篤な出血リスクがあるため、歯肉出血・黒色便等の指導が不可欠です。`],
+  [182,3,3,`ピオグリタゾン（アクトス）は循環血漿量を増加させて浮腫・体液貯留を起こすため、心不全患者および既往患者には禁忌である。`,null,[0],`【○】心不全悪化によりイエローレターが発出され、心不全および既往患者には投与禁忌です。`],
+  [183,3,3,`メトホルミンは肝臓での糖新生抑制に伴い乳酸を蓄積させ、重篤な乳酸アシドーシスを引き起こすおそれがある。`,null,[0],`【○】重篤な乳酸アシドーシスのリスクが警告欄に明記されており、高齢者や脱水・アルコール多飲時は特に注意が必要です。`],
+  [184,3,3,`メトホルミンは高度腎障害患者（eGFR＜30）や透析患者にも通常量で安全に投与できる。`,null,[1],`【×】腎排泄低下により乳酸アシドーシス発現リスクが著しく高まるため高度腎障害・透析患者には【禁忌】です。`],
+  [185,3,3,`ヨード造影剤を用いる検査時は一時的腎機能低下によるメトホルミン排泄阻害・乳酸アシドーシスを防ぐため、検査前後48時間の休薬が必要である。`,null,[0],`【○】ヨード造影剤検査前後の休薬・腎機能確認が必須です。`],
+  [186,3,3,`ボグリボース等のα-グルコシダーゼ阻害薬服用中の低血糖時には、吸収の早いショ糖（砂糖）を直ちに投与する。`,null,[1],`【×】α-GIは二糖類分解酵素を阻害するためショ糖は吸収されません。必ず単糖類の「ブドウ糖」を投与します。`],
+  [187,3,3,`スタチン系薬剤はコレステロール合成阻害により胎児の発生に障害を及ぼすおそれがあるため、妊婦・妊娠可能性のある女性には禁忌である。`,null,[0],`【○】妊婦または妊娠している可能性のある女性への投与は禁忌です。`],
+  [188,3,3,`スタチン系薬剤の重大な副作用である横紋筋融解症では、ミオグロビン流出による赤褐色尿や血清CK上昇を認める。`,null,[0],`【○】筋肉痛・脱力感・CK上昇・赤褐色尿を認めたら直ちに服用中止・受診するよう指導します。`],
+  [189,3,3,`ベンズブロマロンは投与開始後6ヶ月以内に劇症肝炎による死亡例が報告されており、投与開始後6ヶ月間は毎月の肝機能検査が義務付けられている。`,null,[0],`【○】イエローレター発出後、投与開始後6ヶ月間の定期的な肝機能検査（毎月）が義務付けられました。`],
+  [190,3,3,`ベンズブロマロンは重篤な肝障害のある患者に対しても安全に使用できる。`,null,[1],`【×】薬剤自体が強い肝毒性を引き起こす危険性があるため、肝障害のある患者には【禁忌】です。`],
+  [191,3,3,`ビスホスホネート製剤は食道粘膜滞留による強い局所刺激・潰瘍を引き起こすため、食道通過障害のある患者には禁忌である。`,null,[0],`【○】食道狭窄やアカラシア等の食道通過障害、服用時30分以上立位・座位を保てない患者には禁忌です。`],
+  [192,3,3,`アレンドロン酸ナトリウム服用直後は、薬物の吸収を早めるため速やかに横になって安静にし、牛乳を飲むべきである。`,null,[1],`【×】服用後少なくとも30分は横にならず、水（約180mL）以外の飲食や他剤の服用を避ける必要があります。`],
+  [193,3,3,`シクロスポリン点滴液はPVCチューブから可塑剤DEHPを溶出させ薬物も吸着するため、PVC（DEHP）フリーの輸液セットを使用する。`,null,[0],`【○】脂溶性が高くDEHP溶出と薬剤吸着を起こすためDEHPフリー器具を使用します。`],
+  [194,3,3,`ビタミンB1（チアミン）欠乏下で高カロリー輸液（大量ブドウ糖）を施行すると、重篤な乳酸アシドーシスを発現し死亡に至ることがある。`,null,[0],`【○】ビタミンB1併用はTPN施行時の必須警告事項です。`],
+  [195,3,3,`シスプラチン注射液は薬液の分解を防ぐため、2℃以下の冷蔵庫で冷所保存しなければならない。`,null,[1],`【×】2℃以下の低温にさらされると白金錯体の結晶が析出するため【冷所保存禁止（常温保存）】です。`],
+  [196,3,3,`アミオダロン投与中に発熱・乾性咳嗽・呼吸困難が出現した場合は、致死的な間質性肺炎を疑い直ちに胸部X線・CT検査を行う。`,null,[0],`【○】間質性肺炎の初期症状を見逃さず迅速に対応することが重要です。`],
+  [197,3,3,`β遮断薬は低血糖時に通常現れる交感神経系の警告症状（頻脈・動悸・振戦等）を隠蔽（マスク）するため、糖尿病患者では注意を要する。`,null,[0],`【○】β1遮断により頻脈や震えなどの低血糖前駆症状が隠蔽され、重症化に気づきにくくなります（発汗は残る）。`],
+  [198,3,3,`クラリスロマイシンがCYP3A4を阻害するため、カルバマゼピンの代謝が抑制され血中濃度上昇による中枢神経系中毒症状が発現しやすい。`,null,[0],`【○】クラリスロマイシンによるCYP3A4阻害でカルバマゼピン血中濃度が上昇します（めまい・ふらつき等）。`],
+  [199,3,3,`リファンピシンはCYP3A4を強力に誘導しボリコナゾールの代謝を激増させ血中濃度を著しく低下させるため、両者は併用禁忌である。`,null,[0],`【○】ボリコナゾール（ブイフェンド）とリファンピシンは併用禁忌です。`],
+  [200,3,3,`オセルタミビル（タミフル）服用開始後、異常行動による転落等の事故防止のため少なくとも2日間は保護者等が小児・未成年者を一人にしないよう配慮する。`,null,[0],`【○】因果関係の有無にかかわらず抗インフルエンザ薬服用後2日間は一人にしない安全対策の指導が必要です。`],
+  [201,3,3,`アシクロビル・バラシクロビルの中枢神経毒性（意識障害・てんかん発作・幻覚等）は、特に高齢者や腎機能障害患者で排泄遅延時に起こりやすい。`,null,[0],`【○】腎排泄型のため腎機能低下者では減量・投与間隔延長を行わないと精神神経症状が発現しやすいです。`],
+  [202,3,3,`バンコマイシン（VCM）はトラフ値が高値（＞20µg/mL）で持続すると腎毒性や耳毒性リスクが高まるため、TDMによる血中濃度管理が必須である。`,null,[0],`【○】AUC/MIC（400〜600）指標およびトラフ値管理が不可欠です。`],
+  [203,3,3,`グレープフルーツジュースは小腸CYP3A4を誘導するため、シクロスポリンやCa拮抗薬の血中濃度を著しく低下させる。`,null,[1],`【×】フラノクマリン類が小腸CYP3A4を阻害するため、血中濃度が【著しく上昇】し副作用リスクが増大します。`],
+  [204,3,3,`カルシウムイオン（Ca2+）とリン酸水素イオン（HPO4 2-）が輸液内で反応すると難溶性のリン酸カルシウム沈殿を生じるため配合変化に注意する。`,null,[0],`【○】CaHPO4の白濁・沈殿が生じ血管塞栓等の危険があるため同一ルート混注等を避けます。`],
+  [205,3,3,`デノスマブ投与後に重篤な低カルシウム血症（テタニー・不整脈）による死亡例があり、ブルーレター発出およびカルシウム・ビタミンD補給が必須である。`,null,[0],`【○】急激な骨吸収抑制に伴う重篤な低Ca血症予防のため、沈降炭酸Ca・ビタミンD製剤の併用が原則です。`],
+  [206,3,3,`イグラチモドとワルファリンの併用により重篤な出血・死亡例が発生しブルーレターが発出され、両者は併用禁忌となった。`,null,[0],`【○】イグラチモド（ケアラム/コルベット）はワルファリンと併用禁忌です。`],
+  [207,3,3,`クエチアピンおよびオランザピンは著しい高血糖・糖尿病性ケトアシドーシスを招くため、糖尿病患者および既往患者に投与禁忌である。`,null,[0],`【○】イエローレター発出に伴い糖尿病・糖尿病既往患者への投与は禁忌です。`],
+  [208,3,3,`チクロピジンは投与初期（2ヶ月以内）にTTP・無顆粒球症・重篤な肝障害が多発したため、投与開始後2ヶ月間は原則2週毎の血液検査が義務化された。`,null,[0],`【○】重大な血液・肝障害防止のため開始2ヶ月間は2週間に1回の血液検査が必要です。`],
+  [209,3,3,`フルタミド（前立腺がん治療薬）は重篤な肝障害・劇症肝炎による死亡例からイエローレターが発出され、定期的な肝機能検査が不可欠である。`,null,[0],`【○】投与開始数ヶ月以内の劇症肝炎リスクから定期的肝機能検査が必須です。`],
+  [210,3,3,`小柴胡湯による間質性肺炎・死亡例が報告されており、インターフェロン製剤との併用は間質性肺炎リスクが重畳するため併用禁忌である。`,null,[0],`【○】小柴胡湯はインターフェロン製剤および肝硬変・肝癌患者に禁忌です。`],
+  [211,3,3,`ニューキノロン系抗菌薬とフェンブフェン・ケトプロフェン等の特定NSAIDsとの併用は、中枢抑制性GABA結合阻害により痙攣発作を誘発するおそれがある。`,null,[0],`【○】エノキサシン・ロメフロキサシン等とフェニル酢酸/プロピオン酸系NSAIDsで痙攣リスク（併用禁忌や注意）があります。`],
+  [212,3,3,`カルバペネム系抗菌薬はバルプロ酸ナトリウムの血中濃度を治療域以下へ急降下させてんかん発作再発を招くため、併用禁忌である。`,null,[0],`【○】カルバペネム系はバルプロ酸のグルクロン酸抱合促進等により血中濃度を激減させるため併用禁忌です。`],
+  [213,3,3,`ジクロフェナクナトリウムとトリアムテレンの併用は急性腎障害を相乗的に誘発するため併用禁忌に指定されている。`,null,[0],`【○】腎PG合成阻害と直接的尿細管障害作用が重なり急性腎障害を起こすため併用禁忌です。`],
+  [214,3,3,`大黄含有製剤と酸化マグネシウムを配合するとアルカリ性により赤変するが、下剤効果自体には影響しないため事前説明のうえ調剤する。`,null,[0],`【○】センノシドがアルカリ性でキノイド構造となり赤変しますが薬効には影響しません。`],
+  [215,3,3,`乳糖は還元糖でありアミノ基をもつイソニアジドやアミノフィリンと反応（メイラード反応）して着色・分解するため、これらにはデンプンで賦形する。`,null,[0],`【○】乳糖との配合変化（褐変）を避けるためデンプン等を賦形剤に用います。`],
+  [216,3,3,`デンプンとヨウ素化合物（ヨウ化カリウム等）を配合すると変色を起こすため、賦形剤には乳糖を使用する。`,null,[0],`【○】ヨウ素デンプン反応を防ぐためデンプンではなく乳糖を使用します。`],
+  [217,3,3,`オメプラール錠（オメプラゾール）は腸溶錠であるが、経管投与時は乳鉢で粉砕して懸濁投与すれば問題なく効果を発揮する。`,null,[1],`【×】腸溶錠を粉砕すると胃酸により主薬が著しく分解・失活するため【粉砕不可・簡易懸濁不可】です（タケプロンOD等へ変更提案）。`],
+  [218,3,3,`タケプロンOD錠（ランソプラゾール）は水に崩壊した際に微小な腸溶性顆粒となるため、簡易懸濁法による経管投与に対応できる。`,null,[0],`【○】口腔内崩壊錠中に腸溶性細粒を含む製剤であり、粉砕せず温湯で崩壊させればチューブ通過可能です。`],
+  [219,3,3,`非選択的β遮断薬プロプラノロールは気管支喘息患者に気管支痙攣を起こすおそれがあるため禁忌である。`,null,[0],`【○】β2受容体遮断による気管支収縮のため気管支喘息患者には禁忌です。`],
+  [220,3,3,`ジギタリス製剤（ジゴキシン）服用中に低カリウム血症が生じると、ジギタリス中毒（不整脈等）が誘発されやすくなる。`,null,[0],`【○】ループ利尿薬やサイアザイド系併用による低K血症はNa+/K+-ATPaseへのジゴキシン結合を増強し中毒を誘発します。`],
+  [221,3,3,`ニトログリセリンなどの硝酸薬とPDE5阻害薬（シルデナフィル等）の併用は過度な血圧低下を招くため併用禁忌である。`,null,[0],`【○】cGMP分解阻害とNO供与によるcGMP増加が重なり致死的血圧低下を起こすため併用禁忌です。`],
+  [222,3,3,`アスピリン喘息の既往がある患者には、ロキソプロフェンなどの酸性NSAIDsはCOX-1阻害により発作を誘発するため禁忌である。`,null,[0],`【○】COX-1阻害によるロイコトリエン産生増加で重篤な喘息発作を誘発するため禁忌です。`],
+  [223,3,3,`リトナビルやイトラコナゾールは強力なCYP3A4阻害薬であり、トリアゾラムやシンバスタチンの血中濃度を著しく上昇させるため併用禁忌である。`,null,[0],`【○】CYP3A4阻害により薬物血中濃度が激増し重篤な副作用を起こすため併用禁忌です。`],
+  [224,3,3,`セイヨウオトギリソウ（セントジョーンズワート）含有食品はCYP3A4を阻害するため、ワルファリンの作用を増強する。`,null,[1],`【×】セントジョーンズワートはCYP3A4・P-gpを【誘導】するため、ワルファリンやシクロスポリン等の血中濃度を低下させます。`],
+  [225,3,3,`ACE阻害薬（エナラプリル等）服用中に血管浮腫が発現した場合は直ちに投与を中止し、適切な処置を行う必要がある。`,null,[0],`【○】ブラジキニン蓄積による空咳のほか、致死的な喉頭浮腫（血管浮腫）に注意が必要です。`],
+  [226,3,3,`ACE阻害薬やARBは胎児毒性（羊水過少・胎児腎不全等）のため、妊婦または妊娠している可能性のある女性には禁忌である。`,null,[0],`【○】妊娠全期間を通じて妊婦への投与は禁忌です。`],
+  [227,3,3,`スピロノラクトンなどのK保持性利尿薬とACE阻害薬・ARBの併用時は高カリウム血症に注意が必要である。`,null,[0],`【○】アルドステロン抑制が重なり重篤な高カリウム血症をきたすリスクが高まります。`],
+  [228,3,3,`炭酸リチウム服用中は、血中濃度と毒性域が近接しているため定期的な血中濃度測定（TDM）と脱水・NSAIDs併用による中毒予防が不可欠である。`,null,[0],`【○】脱水やNSAIDs・利尿薬併用で腎排泄が低下しリチウム中毒（振戦・意識障害）を起こしやすくなります。`],
+  [229,3,3,`テオフィリンは喫煙により肝薬物代謝酵素CYP1A2が誘導され、血中濃度が低下（クリアランス上昇）する。`,null,[0],`【○】逆に禁煙すると酵素誘導が解除されテオフィリン血中濃度が急上昇し中毒を起こすおそれがあります。`],
+  [230,3,3,`フェニトインは治療域において非線形（ミカエリス・メンテン型）薬物動態を示すため、わずかな増量で血中濃度が急上昇しやすい。`,null,[0],`【○】肝代謝酵素が飽和しやすいため、用量増加に対して血中濃度が非線形的に急昇します。`],
+  [231,3,3,`プレガバリンやミロガバリン服用時はめまい・傾眠・意識消失があらわれることがあるため、自動車の運転等危険を伴う機械操作に従事させないよう指導する。`,null,[0],`【○】中枢神経系副作用による交通事故防止のため運転禁止を徹底指導します。`],
+  [232,3,3,`ラモトリギンによる重篤な皮膚障害（SJS・TEN）を防ぐには、初期用量および漸増スケジュールを厳守し、発疹発現時は直ちに受診・中止させる。`,null,[0],`【○】過量・急速増量でSJS/TENリスクが激増するため漸増規定厳守が最重要警告です。`],
+  [233,3,3,`メトトレキサート（リウマトレックス）を誤って毎日連日服用すると、重篤な汎血球減少・骨髄抑制により死に至ることがある。`,null,[0],`【○】週1〜2日投与・残り休薬のサイクルを守らず連日服用する過誤は重大事故として警告されています。`],
+  [234,3,3,`ステロイド（プレドニゾロン等）の長期大量服用を患者の自己判断で突然中止すると、急性副腎不全（離脱症候群）を起こす危険がある。`,null,[0],`【○】HPA軸抑制状態から急激に中止すると倦怠感・血圧低下・ショック（副腎クリーゼ）を招きます。`],
+  [235,3,3,`抗がん薬のタモキシフェンは長期投与により子宮内膜増殖症や子宮体がんの発現リスクが上昇するため、不正性器出血等の観察が必要である。`,null,[0],`【○】子宮内膜に対する部分的アゴニスト作用により子宮体がん・血栓症に注意が必要です。`],
+  [236,3,3,`サリドマイド・レナリドミドは強い催奇形性があるため、妊娠可能性のある女性のみならず男性患者にも避妊指導が必須である。`,null,[0],`【○】精液中への移行による胎児曝露を防ぐため男性患者にもコンドーム使用等の避妊指導が義務付けられています。`],
+  [237,3,3,`ゲフィチニブやオシメルチニブ等のEGFRチロシンキナーゼ阻害薬は、急性肺障害・間質性肺炎のほかQT延長や皮膚障害に注意が必要である。`,null,[0],`【○】初期症状の息切れ・空咳・発熱の出現時は直ちに連絡するよう指導します。`],
+  [238,3,3,`ニボルマブやペムブロリズマブ等の免疫チェックポイント阻害薬は、1型糖尿病や重症筋無力症、間質性肺疾患等のirAE（免疫関連有害事象）に注意する。`,null,[0],`【○】過剰な免疫活性化により全身臓器に多彩なirAEが遅延性にも発現するため継続的観察が必要です。`],
+  [239,3,3,`レカネマブやドナネマブ等の抗アミロイドβ抗体薬では、MRIで検出されるARIA（アミロイド関連画像異常：浮腫や微小出血）が重大な副作用である。`,null,[0],`【○】ApoEε4ホモ接合体でリスクが高く、定期的MRI検査と頭痛・視覚異常等の観察が必須です。`],
+  [240,3,3,`抗コリン薬（トリヘキシフェニジル・ソリフェナシン等）は閉塞隅角緑内障患者において眼圧を急上昇させるため禁忌である。`,null,[0],`【○】散瞳により隅角が閉塞し急性緑内障発作を引き起こすため閉塞隅角緑内障に禁忌です。`],
+  [241,3,3,`過活動膀胱治療薬の抗コリン薬は、下部尿路閉塞（前立腺肥大症等）による尿閉患者には排尿障害を悪化させるため禁忌である。`,null,[0],`【○】膀胱平滑筋弛緩と括約筋収縮により尿閉を悪化させます。`],
+  [242,3,3,`メトクロプラミド（プリンペラン）はドパミンD2受容体遮断作用をもつため、褐色細胞腫患者には禁忌（高血圧クリーゼ誘発）である。`,null,[0],`【○】カテコールアミン放出促進による急激な血圧上昇や錐体外路症状・プロラクチン上昇に注意します。`],
+  [243,3,3,`レボドパ製剤服用中のパーキンソン病患者には、末梢での脱炭酸を防ぐためビタミンB6大量併用が推奨される。`,null,[1],`【×】ビタミンB6は末梢でのレボドパ→ドパミン変換を促進し脳内移行を減らすため、レボドパ単剤の効果を減弱させます。`],
+  [244,3,3,`ミノサイクリン（テトラサイクリン系）は乳幼児や小児に投与すると歯牙着色やエナメル質形成不全を起こすおそれがある。`,null,[0],`【○】カルシウムとキレートを形成し骨・歯牙に沈着するため8歳未満の小児等には原則避けます。`],
+  [245,3,3,`ニューキノロン系抗菌薬（レボフロキサシン等）は動物実験で関節軟骨異常が認められており、小児や妊婦への投与は原則禁忌（一部小児適応除く）である。`,null,[0],`【○】小児・妊婦には原則禁忌であり、トスフロキサシン小児用等一部の適応に限られます。`],
+  [246,3,3,`ST合剤（スルファメトキサゾール・トリメトプリム）は葉酸代謝を阻害するため、低出生体重児や新生児（核黄疸リスク）、妊婦には禁忌である。`,null,[0],`【○】ビリルビン遊離による核黄疸や葉酸欠乏・催奇形性リスクのため禁忌です。`],
+  [247,3,3,`バンコマイシン（VCM）やテイコプラニンを急速静注すると、非アレルギー性のヒスタミン遊離によるレッドマン症候群が起きやすい。`,null,[0],`【○】60分以上かけて点滴静注することで発症を予防します。`],
+  [248,3,3,`アミノグリコシド系抗菌薬（ゲンタマイシン・アミカシン等）は、第8脳神経障害（聴覚障害・平衡障害）および腎毒性に注意が必要である。`,null,[0],`【○】トラフ値上昇により不可逆性の難聴や腎障害が起こるためTDMが重要です。`],
+  [249,3,3,`アザチオプリンとアロプリノールを併用すると、キサンチンオキシダーゼ阻害によりアザチオプリン代謝が妨げられ重篤な骨髄抑制を起こす。`,null,[0],`【○】併用時はアザチオプリンを1/3〜1/4に減量（フェブキソスタット・トピロキソスタットとは併用禁忌）する必要があります。`],
+  [250,3,3,`コルヒチンとCYP3A4/P-gp阻害薬（クラリスロマイシン等）を併用すると、コルヒチン血中濃度が上昇し重篤な中毒症状を起こす。`,null,[0],`【○】肝・腎機能障害患者では特にクラリスロマイシン等との併用が禁忌とされています。`],
+  [251,3,3,`シロスタゾール（プレタール）は血小板凝集抑制作用に加え陽性変時・変力作用をもつため、うっ血性心不全患者には禁忌である。`,null,[0],`【○】心拍数増加により心不全を悪化させるおそれがあるためうっ血性心不全に禁忌です。`],
+  [252,3,3,`チロフィバンやクロピドグレルなどの抗血小板薬では、手術や抜歯前の休薬期間確認と出血傾向の観察が重要である。`,null,[0],`【○】観血的処置前の休薬要否は処方医・施術医間で確認します（自己判断中止は血栓リスク）。`],
+  [253,3,3,`SGLT2阻害薬（エンパグリフロジン等）服用中は、利尿作用による脱水および正常血糖ケトアシドーシス・尿路感染症に注意が必要である。`,null,[0],`【○】こまめな水分摂取指導とシックデイ時の休薬指導が重要です。`],
+  [254,3,3,`SU薬（グリメピリド等）やインスリン製剤による低血糖は高齢者で遷延しやすく、意識障害や転倒骨折につながるため注意を要する。`,null,[0],`【○】低血糖時の対処（ブドウ糖携帯）とシックデイ対応の指導が不可欠です。`],
+  [255,3,3,`ボノプラザン（タケキャブ）やPPIは、アタザナビルやリルピビリン等の胃内pH上昇により吸収が低下する抗HIV薬と併用禁忌である。`,null,[0],`【○】強力な胃酸分泌抑制により難溶性抗HIV薬の溶解・吸収が著しく低下するため併用禁忌です。`],
+  [256,3,3,`エペリゾンやチザニジンは中枢性筋弛緩薬であり、チザニジンはCYP1A2阻害薬（フルボキサミン・シプロフロキサシン）と併用禁忌である。`,null,[0],`【○】チザニジン血中濃度が著しく上昇し過度な血圧低下・傾眠を起こすため併用禁忌です。`],
+  [257,3,3,`セレギリン（MAO-B阻害薬）と三環系抗うつ薬・SSRI・SNRIの併用はセロトニン症候群のリスクがあるため併用禁忌である。`,null,[0],`【○】中枢セロトニン過剰による高熱・筋強剛・自律神経不安定（セロトニン症候群）防止のため併用禁忌です。`],
+  [258,3,3,`NSAIDs（ロキソプロフェン・ジクロフェナク等）の長期連用時は消化性潰瘍、腎障害、および喘息発作誘発に注意が必要である。`,null,[0],`【○】胃粘膜保護薬やPPI併用、腎機能（eGFR）および脱水回避に注意します。`],
+  [259,3,3,`メトホルミン服用中の患者が重度の感染症や外傷、脱水、過度のアルコール摂取をきたした場合は、乳酸アシドーシス予防のため直ちに服用を中止する。`,null,[0],`【○】シックデイ時は速やかに休薬し受診するよう指導します。`],
+  [260,3,3,`ブロモクリプチンやカベルゴリン等の麦角系ドパミンアゴニストは心臓弁膜症や肺線維症を起こすおそれがあるため定期的心エコー検査が必要である。`,null,[0],`【○】5-HT2B受容体刺激等による心臓弁膜症・線維症リスクから心エコー監視が必須です。`],
+  [261,3,3,`アトルバスタチン等のスタチン系とフィブラート系（ベザフィブラート等）を併用する場合は、特に腎機能低下患者で横紋筋融解症リスクが高まる。`,null,[0],`【○】腎機能障害患者への併用は原則禁忌や慎重投与であり、筋肉痛・赤褐色尿の観察が必須です。`],
+  [262,3,3,`抗甲状腺薬チアマゾール（メルカゾール）服用開始後2ヶ月間は、致死的な無顆粒球症を早期発見するため原則2週に1回の白血球数確認が必要である。`,null,[0],`【○】咽頭痛・発熱出現時は直ちに服用中止し血液検査を受けるよう警告されています。`],
+  [263,3,3,`プロポフォール（静脈麻酔薬）は脂肪乳剤であるため、大豆アレルギー・卵アレルギーの患者や小児の集中治療における人工呼吸中の鎮静には禁忌・注意が必要である。`,null,[0],`【○】大豆油・卵黄レシチンを含有し、小児集中治療鎮静でのプロポフォール注入症候群により禁忌です。`],
+  [264,3,3,`シスプラチン等の白金製剤やアントラサイクリン系抗がん薬の点滴中に血管外漏出が起きると、重篤な組織壊死・潰瘍を生じるおそれがある。`,null,[0],`【○】抗がん薬の分類（起壊死性・炎症性・非壊死性）に応じた血管外漏出予防・初期対応が不可欠です。`],
+  [265,3,3,`オキサリプラチン点滴時および投与後は、寒冷刺激により急性の末梢神経障害（咽頭絞扼感・手足のしびれ）が誘発されるため冷たい飲食物等を避ける。`,null,[0],`【○】投与後数日間は冷たい水に触れたり冷気を吸い込んだりしないよう指導します。`],
+  [266,3,3,`イリノテカン（CPT-11）はUGT1A1遺伝子多型（UGT1A1*28/*6ホモ接合体等）により重篤な好中球減少や遅発性下痢が発現しやすい。`,null,[0],`【○】活性代謝物SN-38のグルクロン酸抱合能低下により毒性が強く現れるため事前の遺伝子検査・観察が重要です。`],
+  [267,3,3,`カペシタビン（ゼローダ）は手足症候群（手掌・足底の発赤、腫脹、疼痛）が高頻度に発現するため保湿や圧迫回避の指導が重要である。`,null,[0],`【○】Gradeに応じた休薬・減量基準と日常のスキンケア指導が必要です。`],
+  [268,3,3,`インフリキシマブやアダリムマブ等の抗TNFα製剤投与前は、結核やB型肝炎ウイルスの再活性化を防ぐためスクリーニング検査が必須である。`,null,[0],`【○】潜在性結核やHBV既往感染者の重篤な再活性化（劇症肝炎・粟粒結核）を防ぐため事前検査が義務です。`],
+
+  // === FILE 4: 講義スライド内問題集 (34問) ===
+  [269,4,0,`【第1回スライド】薬剤師法第1条の条文「薬剤師は、調剤、医薬品の供給その他【A】をつかさどることによって、公衆衛生の向上及び増進に寄与し…」の【A】に入る語句はどれか。1つ選べ。`,[`医薬品管理`,`医療安全`,`薬事衛生`,`医薬品開発`,`保健衛生`],[2],`薬剤師法第1条のキーワード「調剤」「医薬品の供給」「薬事衛生」「公衆衛生の向上及び増進」「国民の健康な生活を確保」の暗記が必須です。`],
+  [270,4,0,`【第1回スライド】WHOによるファーマシューティカルケアの定義および理念に関する記述のうち、最も適切なものはどれか。1つ選べ。`,[`医療経済性の最大化を最優先目標とする`,`薬剤師活動の中心的対象として「患者の利益」を最優先に据える行動哲学である`,`医師の指示命令を正確に遂行することのみを唯一の目的とする`,`院内感染対策の自動化を中心とするシステム工学である`,`製薬企業の販売促進を支援することを本質とする`],[1],`ファーマシューティカルケア＝「患者の利益」を最優先とし、患者のQOL向上を目指す主体的実践哲学です。`],
+  [271,4,3,`【第1回スライド】45歳男性。アトルバスタチン錠10mg服用中、「尿の色が赤褐色になり太ももに強い筋肉痛がある」と訴えた。直ちに確認すべき検査項目の組み合わせはどれか。1つ選べ。`,[`AST・ALT`,`CK（CPK）・血中/尿中ミオグロビン`,`BUN・血清クレアチニン`,`血清アミラーゼ・リパーゼ`,`CRP・白血球数`],[1],`スタチン系薬物＋赤褐色尿・筋肉痛＝横紋筋融解症の典型症状であり、CKとミオグロビンを直ちに確認します。`],
+  [272,4,5,`【第2回スライド】アミオダロン塩酸塩注射液（150mg/3mLバイアル）の使用および投薬管理に関する記述のうち、正しいのはどれか。1つ選べ。`,[`生理食塩液に希釈して点滴静注する`,`急速ワンショット静注により血中濃度を急上昇させる`,`5%ブドウ糖注射液に希釈し精密体積型流量制御注射ポンプで持続点滴する`,`プレフィルドシリンジに充填し直射日光下に長期保存する`,`塩化カリウム補正液と同一ラインで直接混合投与する`],[2],`アミオダロン注射液は生理食塩液で析出するため必ず5%ブドウ糖注射液に希釈し、PVCフリー・輸液ポンプを用いて持続点滴します。`],
+  [273,4,4,`【第4回スライド】5歳男児（18kg）の頭部創傷（縫合済み）に対する処方監査・服薬指導として適切なものはどれか。1つ選べ。`,[`小児のNSAIDsにアスピリンを第一選択で推奨する`,`創傷感染予防の抗菌薬は最低1か月連続投与を基本とする`,`小児の年齢・体重に適した用量計算（体重当たり用量やAugsberger式）を確認し過量・不足なく鑑査する`,`患部にステロイド軟膏を大量塗布し密閉固定する`,`抗菌薬は発熱が治まった時点で保護者の判断で直ちに中止させる`],[2],`小児では年齢・体重に応じた適正用量計算による監査が不可欠です。小児へのアスピリンはライ症候群リスクのため避けます。`],
+  [274,4,2,`【第8回スライド】32歳女性。パニック症でエチゾラム錠1mg 1日3回服用中だが症状コントロール不十分。ベンゾジアゼピン（BZD）系長期使用や増量相談への対応として適切なのはどれか。1つ選べ。`,[`BZD系薬を無制限に増量して一生涯継続するよう提案する`,`BZD系薬の長期大量連用による依存・耐性リスクを説明し、SSRIの併用・切替とBZD系の緩やかな漸減（テーパリング）を提案する`,`バルビツール酸系薬物を追加するよう提案する`,`BZD系薬を明日から完全に一斉中止するよう患者に指示する`,`アルコールで服用すると効果が強まるため飲酒を勧める`],[1],`パニック症の薬物療法はSSRIが第一選択であり、BZD系は長期連用回避・急激な中止による離脱症状防止のため緩やかな漸減（テーパリング）を行います。`],
+  [275,4,4,`【第10回スライド】2歳男児（12kg）。成人標準用量400mg/日の抗菌薬をAugsberger式で換算した1日小児薬用量（10%ドライシロップなら何g）として正しいのはどれか。1つ選べ。`,[`56 mg/日（0.56g/日）`,`112 mg/日（1.12g/日）`,`200 mg/日（2.0g/日）`,`320 mg/日（3.2g/日）`,`400 mg/日（4.0g/日）`],[1],`Augsberger式：(2×4＋20)/100＝28/100＝0.28。400mg×0.28＝112mg/日（10%製剤で1.12g/日）です。`],
+  [276,4,4,`【第10回スライド】7歳男児（24kg）。体重当たり常用量（10〜15mg/kg/日）およびVon Harnack換算表（7歳＝成人量の1/2）に基づきアセトアミノフェン（成人量1500mg/日）を監査した場合の適正範囲はどれか。1つ選べ。`,[`100〜200mg/日`,`240〜360mg/日（体重換算）／Von Harnack表では750mg/日`,`800〜1200mg/日`,`1500〜2000mg/日`,`2400〜3000mg/日`],[1],`24kg×10〜15mg/kg＝240〜360mg/日、Von Harnack換算表では7歳（成人1/2）＝750mg/日となり、体重換算を基準に過量を防ぎます。`],
+  [277,4,4,`【第10回スライド】4歳男児（16kg）。気管支喘息発作予防のためツロブテロールテープ1mg（1日1回貼付）が処方された。添付文書（0.5〜3歳未満：0.5mg、3〜9歳未満：1mg、9歳以上：2mg）と照合した鑑査結果はどれか。1つ選べ。`,[`過量処方のため0.5mgへ減量疑義照会する`,`4歳は「3〜9歳未満：1mg」に合致するため適正処方である`,`不足のため2mgへ増量疑義照会する`,`小児には完全禁忌のため削除照会する`,`1日3回貼り替えるよう指導する`],[1],`4歳男児は「3〜9歳未満：1mg 1日1回」の年齢区分に一致するため適正処方です。`],
+  [278,4,4,`【第10回スライド】生後6ヶ月女児（体重7.5kg）に体重当たり用量で小児薬用量を算出する際、特に注意すべき新生児・乳児の生理的特徴はどれか。1つ選べ。`,[`腎糸球体濾過能や肝薬物代謝酵素が未熟であるため、成人や年長児よりクリアランスが低い場合がある`,`体水分比率が成人より極めて低い`,`胃内pHが成人より強酸性である`,`皮膚角質層が極めて厚く経皮吸収がほとんど起きない`,`体重換算量が成人量を超えてもそのまま投与する`],[0],`乳児早期は肝・腎機能が未発達であり、皮膚角質層も薄く経皮吸収が高い等の特徴があります。成人量超過は厳禁です。`],
+  [279,4,4,`【第11回スライド】70歳男性（身長168cm、Scr 1.5mg/dL）の理想体重（IBW≒63.8kg）およびCockcroft-Gault式によるCcr算定結果の組み合わせとして正しいのはどれか。1つ選べ。`,[`IBW＝50.0kg / Ccr＝20.0 mL/min`,`IBW≒63.8kg / Ccr≒41.4 mL/min（実測比較約38.8 mL/min）`,`IBW＝75.0kg / Ccr＝80.0 mL/min`,`IBW＝85.0kg / Ccr＝100 mL/min`,`IBW＝45.0kg / Ccr＝120 mL/min`],[1],`男性IBW＝50＋2.3×(168−152.4)/2.54≒64.1kg（150/2.5式では63.8kg）、Ccr＝[(140−70)×63.8]/(72×1.5)≒41.4 mL/min（実体重比較の約38.8 mL/min近似値）となります。`],
+  [280,4,4,`【第11回スライド】通常成人量200mg/日、尿中未変化体排泄率fu=0.60の薬剤を、Ccr 38.8 mL/minの患者へ投与する際のGiusti-Hayton補正係数Gと減量用量Dose'はどれか。1つ選べ。`,[`G＝0.20 / Dose'＝40mg/日`,`G≒0.633 / Dose'≒126.6mg/日（延長倍率約1.58倍）`,`G＝0.90 / Dose'＝180mg/日`,`G＝1.25 / Dose'＝250mg/日`,`G＝0.05 / Dose'＝10mg/日`],[1],`G＝1−0.60×(1−0.388)＝1−0.3672＝0.6328（≒0.633）。減量Dose'＝200×0.6328≒126.6mg/日です。`],
+  [281,4,4,`【第11回スライド】ファモチジン（ガスター錠：通常1日40mg、fu=0.80）をCcr 38.8 mL/minの患者に投与する際、Giusti-Hayton補正係数G≒0.51に基づく1日適正用量はどれか。1つ選べ。`,[`1日40mg（常用量そのまま）`,`1日20mg（常用量の50%へ減量：10mg×2回または20mg×1回）`,`1日80mg（常用量の2倍へ増量）`,`1日2.5mg（1/16へ減量）`,`投与完全禁忌のため一切使用不可`],[1],`40mg×0.51≒20.4mg/日となるため、1日20mg（50%減量）へ調整します。`],
+  [282,4,4,`【第11回スライド】45歳女性（身長155cm、実体重55kg、Scr 2.0mg/dL）。女性IBW＝45.5＋2.3×[(身長-152.4)/2.54]およびCockcroft-Gault式（女性0.85倍）を用いた評価結果はどれか。1つ選べ。`,[`IBW＝40.0kg / Ccr＝10.0 mL/min`,`IBW≒47.9kg / Ccr≒26.8 mL/min（約26.5 mL/min）`,`IBW＝60.0kg / Ccr＝70.0 mL/min`,`IBW＝55.0kg / Ccr＝50.0 mL/min`,`IBW＝70.0kg / Ccr＝90.0 mL/min`],[1],`女性IBW＝45.5＋2.3×(2.6/2.54)≒47.85kg（47.9kg）。男性計算値31.57×0.85≒26.8 mL/minとなります。`],
+  [283,4,4,`【第11回スライド】抗MRSA薬バンコマイシン（VCM）の腎障害患者における投与設計（TDM）に関する記述のうち、正しいのはどれか。1つ選べ。`,[`VCMは主として肝臓で代謝されるためCcrによる調節は不要である`,`有効性・安全性指標としてAUC/MIC（目標400〜600）およびトラフ血中濃度（15〜20µg/mL以下）をモニタリングする`,`腎機能低下患者にも一律1日3000mgを急速投与する`,`トラフ30µg/mL超でも副作用リスクは上昇しない`,`レッドマン症候群防止のため点滴時間を10分以内に短縮する`],[1],`VCMは腎未変化体排泄型であり、AUC/MIC（400〜600）とトラフ値モニタリング、60分以上点滴が必要です。`],
+  [284,4,6,`【第12回スライド】フェニトイン1回60mg（1日180mg【原薬量】）1日3回 7日分。アレビアチン散10%を用いる場合、必要な全秤量[g]はどれか。1つ選べ。`,[`1.26 g`,`12.6 g`,`18.0 g`,`126 g`,`180 g`],[1],`180mg/日÷0.10＝1.8g/日。7日分で1.8×7＝12.6gです。`],
+  [285,4,6,`【第12回スライド】10%フェニトイン散 1回0.7g（1日2.1g【製剤量】）1日3回 7日分。必要な10%散の全秤量と含有される原薬フェニトイン量の組み合わせはどれか。1つ選べ。`,[`全散剤量14.7g / 原薬量1.47g`,`全散剤量2.1g / 原薬量0.21g`,`全散剤量147g / 原薬量14.7g`,`全散剤量7.0g / 原薬量0.7g`,`全散剤量21.0g / 原薬量2.1g`],[0],`製剤量記載なので全散剤量＝2.1g×7日＝14.7g、原薬量＝14.7×0.10＝1.47gです。`],
+  [286,4,6,`【第12回スライド】フェニトイン（原薬）100mg/日、カルバマゼピン（原薬）600mg/日 1日2回 30日分。アレビアチン散10%とテグレトール細粒50%の必要全製剤量はどれか。1つ選べ。`,[`アレビアチン散10%：30g / テグレトール細粒50%：36g`,`アレビアチン散10%：3.0g / テグレトール細粒50%：18g`,`アレビアチン散10%：300g / テグレトール細粒50%：360g`,`アレビアチン散10%：10g / テグレトール細粒50%：60g`,`アレビアチン散10%：100g / テグレトール細粒50%：120g`],[0],`フェニトイン10%散：0.1g÷0.10×30＝30g。カルバマゼピン50%細粒：0.6g÷0.50×30＝36gです。`],
+  [287,4,6,`【第12回スライド】ジゴシン散0.1% 1日量0.05g（50mg/日）1日1回 30日分。1包あたり0.5gに揃える場合、ジゴシン散0.1%と賦形乳糖の必要全量はどれか。1つ選べ。`,[`ジゴシン散0.1%：1.5g / 乳糖：13.5g（全量15.0g）`,`ジゴシン散0.1%：0.15g / 乳糖：1.35g`,`ジゴシン散0.1%：15g / 乳糖：0g`,`ジゴシン散0.1%：5.0g / 乳糖：10.0g`,`ジゴシン散0.1%：1.5g / 乳糖：0g`],[0],`ジゴシン散全量＝0.05g×30日＝1.5g。目標全量＝0.5g×30＝15.0g。乳糖＝15.0−1.5＝13.5gです。`],
+  [288,4,6,`【第12回スライド】ワルファリン錠1mg 1日2錠 粉砕指示 1日1回 10日分（20錠粉砕全実量3.8g）。1包0.5g（1日0.5g）に揃える場合、追加賦形乳糖量はどれか。1つ選べ。`,[`1.2 g`,`3.8 g`,`5.0 g`,`0.5 g`,`12.0 g`],[0],`10日分の目標全散剤量＝0.5g×10＝5.0g。追加乳糖＝5.0g−3.8g＝1.2gです。`],
+  [289,4,6,`【第12回スライド】セフジニル（原薬）1日量90mg 1日3回 7日分。セフジニル細粒小児用10%（100mg/g）の必要全秤量はどれか。1つ選べ。`,[`0.63 g`,`6.3 g`,`9.0 g`,`63 g`,`90 g`],[1],`90mg＝0.09g/日。1日製剤量＝0.09÷0.10＝0.9g/日。7日分全量＝0.9×7＝6.3gです。`],
+  [290,4,6,`【第12回スライド】クレマスチン散0.1% 1.0g/日、アミノフィリン散10% 0.6g/日、テルブタリン散1% 0.8g/日、重質MgO 1.0g/日（各分2、合計または抜粋1.4g/日分と仮定し目標1包1.0g×2包＝2.0g/日とする場合：1日主薬合計1.4g/日）14日分で追加する乳糖量はどれか。1つ選べ。`,[`0.6g/日（14日全量8.4g）`,`0.0g/日（既に目標量超過）`,`1.4g/日`,`2.0g/日`,`3.4g/日`],[0],`1日主薬合計1.4g/日に対して1日目標全量2.0g/日のため、不足分＝2.0−1.4＝0.6g/日（14日分8.4g）の乳糖を追加します。`],
+  [291,4,6,`【第12回スライド】ポララミンシロップ（用液）1日量7.5mL 1日3回 3日分。1回量を整数3mL（1日9mL）にするため加える精製水全量はどれか。1つ選べ。`,[`4.5 mL（全液量27mL）`,`22.5 mL`,`27.0 mL`,`1.5 mL`,`10.0 mL`],[0],`原液3日分＝7.5×3＝22.5mL。目標3日分＝9×3＝27.0mL。加水量＝27.0−22.5＝4.5mLです。`],
+  [292,4,6,`【第12回スライド】d-クロルフェニラミンシロップ6mL/日、チペピジンシロップ15mL/日、カルボシステインシロップ48mL/日 1日3回 14日分。1回25mL（1日75mL）とする精製水全量はどれか。1つ選べ。`,[`加水不要（0mL）`,`84 mL（1日あたり6mL加水）`,`105 mL（1日あたり7.5mL加水）`,`210 mL`,`420 mL`],[1],`1日原液合計＝6＋15＋48＝69mL/日。目標75mL/日との差＝6mL/日。14日分＝6×14＝84mLです。`],
+  [293,4,7,`【第14回スライド】薬局製剤「葛根湯」の法的取扱いに関する記述のうち、正しいのはどれか。1つ選べ。`,[`薬局ごとに薬局製造販売業許可および薬局製造業許可（6年更新）を受ける必要がある`,`PL法および医薬品副作用被害救済制度の適用対象外である`,`製造した葛根湯は他店舗の薬局や卸売業者へ自由に転売できる`,`処方構成・分量を患者に合わせて自由に改変できる`,`製造記録等の保存期間は1年間と規定されている`],[0],`薬局製剤は薬局ごとに許可（6年更新）を取得し、自薬局での対面販売のみ（転売不可）、PL法・救済制度対象、記録3年保存です。`],
+  [294,4,7,`【第14回スライド】薬局製剤「葛根湯」の用法・用量・煎じ方に関する記述のうち、正しいのはどれか。1つ選べ。`,[`抽出効率を高めるため銅製や鉄製の鍋を使用する`,`土瓶または耐熱ガラス容器を用い水約500mLを加えて半量まで煎じ詰め、食前または食間に温服する`,`消化管障害防止のため必ず食直後に冷服する`,`長期保存のため市販防腐剤を任意に添加する`,`煎じ液は室温で1ヶ月間保存できる`],[1],`金属容器は生薬成分と反応するため土瓶・耐熱ガラスを使用し、水500mLから半量まで煎じて食前または食間に温服します。`],
+  [295,4,7,`【第14回スライド】薬局製造販売医薬品「かぜ薬」の製造・販売規定に関する記述のうち、正しいのはどれか。1つ選べ。`,[`購入者の他剤併用やアレルギー歴の確認は不要である`,`製造管理・品質管理に関する記録は3年間保存する規定である`,`容器には製品名および用法用量ラベル貼付を省略できる`,`一般用医薬品と併用しても副作用リスクは増大しない`,`薬機法上の「要指導医薬品」に分類される`],[1],`薬局製剤の製造記録・試験検査記録は3年間保存し、法的表示と購入者への情報提供・重複確認が義務付けられています。`],
+  [296,4,7,`【第15回スライド】病院薬局における購入医薬品納入時の検収作業で、照合・確認の優先度が最も低いものはどれか。1つ選べ。`,[`医薬品名（品名）`,`規格・単位`,`数量`,`使用期限および製造番号（ロット番号）`,`薬価（告示価格）`],[4],`現場検収では医療事故・品質不良防止のため品名・規格・数量・使用期限・ロット番号の物理的照合が最優先で、事務事項の薬価は後回しでよいとされます。`],
+  [297,4,7,`【第15回スライド】病院における医薬品の在庫・供給管理に関する記述のうち、適切なものはどれか。1つ選べ。`,[`主目的は医療費削減のみを追及し在庫をゼロに保つことである`,`製造番号（ロット番号）管理はメーカー回収（リコール）発生時に該当製品を迅速特定・回収するため極めて有効である`,`病棟配置薬補充では定数配置方式を行ってはならない`,`オーファンドラッグは常に半年の在庫を抱える発注点方式で管理する`,`使用期限が迫った医薬品は棚の奥に隠して配置する`],[1],`ロット番号管理により自主回収時の追跡が迅速化します。先入れ先出し（期限切迫品を手前）、当用買いと定数配置の使い分けが基本です。`],
+  [298,4,1,`【第15回スライド】病院の「入院患者」に対して交付される麻薬処方箋の記載事項に関する規定として正しいのはどれか。1つ選べ。`,[`麻薬施用者免許番号の記載は不要である`,`入院患者の場合、患者の「住所」および医療機関の「所在地」の記載を省略できる`,`患者の病名（癌腫名など）の記載が法的必須義務である`,`自筆署名がある場合でも必ず丸印の押印が義務付けられる`,`麻薬処方箋は交付から1年間保存すれば廃棄できる`],[1],`入院患者に対する麻薬処方箋では患者住所・施設所在地の記載省略が可能です（免許番号は必須、保存期間2年）。`],
+  [299,4,1,`【第15回スライド】向精神薬（第2種・第3種：ジアゼパム錠等）の保管・管理規定に関する記述のうち、正しいのはどれか。1つ選べ。`,[`保管場所制限がなく調剤台上に常時放置してよい`,`「鍵をかけた設備（保管庫）」で保管しなければならない`,`盗難防止のため麻薬金庫の中に麻薬と同居保管する`,`紛失・盗難に遭った場合でも行政への届出は不要である`,`譲渡・廃棄記録は保管する必要がない`],[1],`向精神薬は盗難防止のため鍵をかけた設備に保管します。麻薬金庫への同居保管は絶対厳禁です。`],
+  [300,4,1,`【第15回スライド】サリドマイド誘導体レナリドミド（レブラミド）の適正管理手順（RevMate）に関する記述のうち、適切なものはどれか。1つ選べ。`,[`胎児への催奇形性の危険があるため、RevMateに登録された医師・薬剤師・患者のみが処方・調剤・服薬できる`,`服用しにくい患者のため薬剤師判断で脱カプセル・一包化する`,`妊娠可能性のある女性でも妊娠検査の確認は不要である`,`残薬が発生した場合、患者の家族に譲渡してよい`,`服用後の空包装（PTPシート）は確認せず患者自身で破棄させる`],[0],`RevMate登録者のみ取扱可能で、脱カプセル厳禁、定期妊娠検査、残薬および空包装の回収確認が義務付けられています。`],
+  [301,4,7,`【第16回スライド】病院薬局で独自調製される「院内製剤（特殊製剤）」に関する記述のうち、正しいのはどれか。1つ選べ。`,[`利益追求を目的として他病院や一般薬局へ販売できる`,`特殊性の高い院内製剤実施には、院内倫理委員会の承認および患者へのインフォームド・コンセント（説明と同意）が必須である`,`副作用発生時は国の「医薬品副作用被害救済制度」の給付対象となる`,`厚生労働大臣の個別製造販売承認を得て調製される`,`管理責任は処方医のみにあり薬剤師は責任を負わない`],[1],`特殊院内製剤は院内倫理委員会承認とICが必須、自施設患者限定（他施設販売不可）、救済制度対象外です。`],
+  [302,4,7,`【第16回スライド】院内製剤の分類である「予製剤」および「特殊製剤」に関する記述のうち、適切なものはどれか。1つ選べ。`,[`予製剤とは毎回の倫理委員会承認が必要な製剤である`,`予製剤は頻繁に処方される院内製剤を業務効率化のためあらかじめ一括調製（作り置き）しておく製剤である`,`特殊製剤は市販医薬品と同一成分・同一規格を安価に大量調製する目的で作られる`,`調製・保存記録は作成後1週間で破棄してよい`,`患者の要望があれば医師の指示なしに薬剤師の独断で交付できる`],[1],`予製剤は頻用処方の業務効率化のための事前調製区分であり、特定臨床ニーズに対応する特殊製剤（要倫理委承認・IC）と区別されます。`]
+];
+
+function getOptions(q) {
+  return q[4] ? q[4] : ["○（正しい）", "×（誤り）"];
+}
+
+const DEFAULT_STATE = {
+  history: [],      // [{ts, mode, total, correct}]
+  qStats: {},       // { [qid]: { attempts, correct, streak, isWeak, lastWrong } }
+  catStats: {},     // { [cid]: { attempts, correct } }
+  fileStats: {}     // { [fid]: { attempts, correct } }
+};
+
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+let selectedFiles = new Set([0, 1, 2, 3, 4]);
+let selectedCats = new Set([0, 1, 2, 3, 4, 5, 6, 7]);
+
+let session = {
+  active: false,
+  modeName: "",
+  queue: [],        // array of question objects
+  deferredIds: new Set(),
+  answeredCount: 0,
+  correctCount: 0,
+  totalInitial: 0,
+  wrongIds: [],
+  currentItem: null, // { q, shuffledOpts, mappedCorrectSet }
+  selectedIndices: new Set(),
+  answered: false
+};
+
+function showMsg(text, isError) {
+  const box = document.getElementById("global-msg");
+  if (!box) return;
+  box.textContent = text;
+  box.className = isError ? "inline-msg error visible" : "inline-msg visible";
+  setTimeout(function() {
+    box.className = "inline-msg";
+  }, 4500);
+}
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === "function") {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    console.warn("State save warning:", err);
+  }
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function switchTab(tabName) {
+  const tabs = ["home", "quiz", "stats"];
+  tabs.forEach(function(t) {
+    const btn = document.getElementById("tab-" + t);
+    const view = document.getElementById("view-" + t);
+    if (btn) btn.setAttribute("aria-selected", t === tabName ? "true" : "false");
+    if (view) view.classList.toggle("active", t === tabName);
+  });
+  if (tabName === "stats") renderStatsView();
+  if (tabName === "home") renderHomeKPIs();
+}
+
+function renderFilterChips() {
+  const fWrap = document.getElementById("file-filter-chips");
+  if (fWrap) {
+    fWrap.innerHTML = FILES.map(function(name, idx) {
+      const pressed = selectedFiles.has(idx) ? "true" : "false";
+      return `<button type="button" class="filter-chip" aria-pressed="${pressed}" onclick="toggleFileFilter(${idx})">${name}</button>`;
+    }).join("");
+  }
+  const cWrap = document.getElementById("cat-filter-chips");
+  if (cWrap) {
+    cWrap.innerHTML = CATS.map(function(name, idx) {
+      const pressed = selectedCats.has(idx) ? "true" : "false";
+      return `<button type="button" class="filter-chip" aria-pressed="${pressed}" onclick="toggleCatFilter(${idx})">${name}</button>`;
+    }).join("");
+  }
+}
+
+function toggleFileFilter(idx) {
+  if (selectedFiles.has(idx)) {
+    selectedFiles.delete(idx);
+  } else {
+    selectedFiles.add(idx);
+  }
+  renderFilterChips();
+}
+
+function setAllFileFilters(selectAll) {
+  selectedFiles = selectAll ? new Set([0, 1, 2, 3, 4]) : new Set();
+  renderFilterChips();
+}
+
+function toggleCatFilter(idx) {
+  if (selectedCats.has(idx)) {
+    selectedCats.delete(idx);
+  } else {
+    selectedCats.add(idx);
+  }
+  renderFilterChips();
+}
+
+function setAllCatFilters(selectAll) {
+  selectedCats = selectAll ? new Set([0, 1, 2, 3, 4, 5, 6, 7]) : new Set();
+  renderFilterChips();
+}
+
+function renderHomeKPIs() {
+  let totalAtt = 0;
+  let totalCor = 0;
+  let weakCnt = 0;
+  let masteredCnt = 0;
+  Object.keys(appState.qStats).forEach(function(k) {
+    const s = appState.qStats[k];
+    totalAtt += s.attempts || 0;
+    totalCor += s.correct || 0;
+    if (s.isWeak) weakCnt++;
+    if (s.streak >= 1 && !s.isWeak) masteredCnt++;
+  });
+  const accEl = document.getElementById("kpi-acc");
+  const totEl = document.getElementById("kpi-total");
+  const weakEl = document.getElementById("kpi-weak");
+  const masEl = document.getElementById("kpi-mastered");
+  const wBtn = document.getElementById("weak-btn-desc");
+
+  if (accEl) accEl.textContent = totalAtt > 0 ? Math.round((totalCor / totalAtt) * 100) + "%" : "--%";
+  if (totEl) totEl.textContent = totalAtt > 0 ? `${totalCor}/${totalAtt}問正解` : "未演習";
+  if (weakEl) weakEl.textContent = `${weakCnt}問`;
+  if (masEl) masEl.textContent = `${masteredCnt}問`;
+  if (wBtn) wBtn.textContent = weakCnt > 0 ? `現在${weakCnt}問登録中・連続2回正解で解除` : "現在0問（不正解時に自動登録）";
+}
+
+function startMode(mode) {
+  let list = [];
+  let label = "";
+  if (mode === "all") {
+    list = shuffleArray(RAW_QS);
+    label = "全問モード（302問）";
+  } else if (mode === "random20") {
+    list = shuffleArray(RAW_QS).slice(0, 20);
+    label = "ランダム20問モード";
+  } else if (mode === "weak") {
+    list = RAW_QS.filter(function(q) {
+      const st = appState.qStats[String(q[0])];
+      return st && st.isWeak;
+    });
+    if (list.length === 0) {
+      showMsg("現在弱点に登録されている問題はありません。素晴らしい成績です！", false);
+      return;
+    }
+    list = shuffleArray(list);
+    label = `弱点克服モード（${list.length}問）`;
+  } else if (mode === "priority20") {
+    // Weighted sampling based on category accuracy (unassessed categories get high priority weight)
+    const weights = CATS.map(function(_, cid) {
+      const cs = appState.catStats[String(cid)];
+      if (!cs || cs.attempts === 0) return 0.75; // Unassessed category priority
+      const acc = cs.correct / cs.attempts;
+      return Math.max(0.1, 1.1 - acc);
+    });
+    const pool = RAW_QS.map(function(q) {
+      const st = appState.qStats[String(q[0])];
+      const weakBoost = (st && st.isWeak) ? 1.8 : 1.0;
+      return { q: q, w: weights[q[2]] * weakBoost };
+    });
+    const chosen = [];
+    const available = pool.slice();
+    while (chosen.length < 20 && available.length > 0) {
+      let sumW = 0;
+      for (let i = 0; i < available.length; i++) sumW += available[i].w;
+      let r = Math.random() * sumW;
+      let pickIdx = 0;
+      for (let i = 0; i < available.length; i++) {
+        r -= available[i].w;
+        if (r <= 0) { pickIdx = i; break; }
+      }
+      chosen.push(available[pickIdx].q);
+      available.splice(pickIdx, 1);
+    }
+    list = chosen;
+    label = "苦手科目優先20問モード";
+  }
+  beginSession(list, label);
+}
+
+function startFiltered(type, isRandom20) {
+  let list = [];
+  let label = "";
+  if (type === "file") {
+    if (selectedFiles.size === 0) {
+      showMsg("元ファイルを1つ以上選択してください。", true);
+      return;
+    }
+    list = RAW_QS.filter(function(q) { return selectedFiles.has(q[1]); });
+    label = isRandom20 ? "選択ファイル・ランダム20問" : `選択ファイル全問（${list.length}問）`;
+  } else {
+    if (selectedCats.size === 0) {
+      showMsg("科目・分野を1つ以上選択してください。", true);
+      return;
+    }
+    list = RAW_QS.filter(function(q) { return selectedCats.has(q[2]); });
+    label = isRandom20 ? "選択分野・ランダム20問" : `選択分野全問（${list.length}問）`;
+  }
+  if (list.length === 0) {
+    showMsg("該当する問題がありません。", true);
+    return;
+  }
+  list = shuffleArray(list);
+  if (isRandom20) list = list.slice(0, 20);
+  beginSession(list, label);
+}
+
+function beginSession(list, label) {
+  session = {
+    active: true,
+    modeName: label,
+    queue: list.slice(),
+    deferredIds: new Set(),
+    answeredCount: 0,
+    correctCount: 0,
+    totalInitial: list.length,
+    wrongIds: [],
+    currentItem: null,
+    selectedIndices: new Set(),
+    answered: false
+  };
+  const emptyEl = document.getElementById("quiz-empty");
+  const activeEl = document.getElementById("quiz-active");
+  const sumEl = document.getElementById("quiz-summary");
+  if (emptyEl) emptyEl.style.display = "none";
+  if (activeEl) activeEl.style.display = "block";
+  if (sumEl) sumEl.style.display = "none";
+  switchTab("quiz");
+  loadNextQuestion();
+}
+
+function loadNextQuestion() {
+  if (session.queue.length === 0) {
+    finishSession();
+    return;
+  }
+  const q = session.queue.shift();
+  const origOpts = getOptions(q);
+  const indexed = origOpts.map(function(txt, idx) {
+    return { txt: txt, origIdx: idx };
+  });
+  const shuffled = shuffleArray(indexed);
+  const origCorrectSet = new Set(q[5]);
+  const mappedCorrectSet = new Set();
+  shuffled.forEach(function(item, newIdx) {
+    if (origCorrectSet.has(item.origIdx)) mappedCorrectSet.add(newIdx);
+  });
+
+  session.currentItem = {
+    q: q,
+    shuffledOpts: shuffled,
+    mappedCorrectSet: mappedCorrectSet
+  };
+  session.selectedIndices = new Set();
+  session.answered = false;
+  renderCurrentQuestion();
+}
+
+const CIRCLED = ["①", "②", "③", "④", "⑤", "⑥"];
+
+function renderCurrentQuestion() {
+  const item = session.currentItem;
+  if (!item) return;
+  const q = item.q;
+  const isMulti = q[5].length > 1;
+  const st = appState.qStats[String(q[0])];
+
+  const modeLbl = document.getElementById("quiz-mode-label");
+  const progTxt = document.getElementById("quiz-progress-text");
+  const progBar = document.getElementById("quiz-progress-bar");
+  const scoreLive = document.getElementById("quiz-score-live");
+  const deferCnt = document.getElementById("quiz-defer-count");
+
+  if (modeLbl) modeLbl.textContent = session.modeName;
+  if (progTxt) progTxt.textContent = `解答 ${session.answeredCount} / 全 ${session.totalInitial}問`;
+  const pct = session.totalInitial > 0 ? Math.round((session.answeredCount / session.totalInitial) * 100) : 0;
+  if (progBar) progBar.style.width = pct + "%";
+  if (scoreLive) scoreLive.textContent = `正解 ${session.correctCount} / 解答 ${session.answeredCount}`;
+  if (deferCnt) deferCnt.textContent = `保留中 ${session.deferredIds.size}問`;
+
+  const badges = document.getElementById("q-badges");
+  if (badges) {
+    let html = `<span class="chip" data-status="info">${FILES[q[1]]}</span>`;
+    html += `<span class="chip">${CATS[q[2]]}</span>`;
+    if (isMulti) html += `<span class="chip" data-status="warn">複数選択（${q[5].length}つ）</span>`;
+    if (st && st.isWeak) html += `<span class="chip" data-status="alert">弱点（連続正解 ${st.streak || 0}/2）</span>`;
+    if (session.deferredIds.has(q[0])) html += `<span class="chip" data-status="warn">保留再出題</span>`;
+    badges.innerHTML = html;
+  }
+
+  const qText = document.getElementById("q-text");
+  if (qText) qText.textContent = `Q${q[0]}. ${q[3]}`;
+
+  const optsEl = document.getElementById("q-options");
+  if (optsEl) {
+    optsEl.innerHTML = item.shuffledOpts.map(function(o, idx) {
+      return `<button type="button" class="option-btn" id="opt-${idx}" onclick="selectOption(${idx})">
+        <span class="option-badge">${CIRCLED[idx] || (idx + 1)}</span>
+        <span>${escapeHtml(o.txt)}</span>
+      </button>`;
+    }).join("");
+  }
+
+  const fb = document.getElementById("feedback-box");
+  if (fb) fb.className = "status-card feedback-box";
+
+  const preAct = document.getElementById("pre-answer-actions");
+  if (preAct) preAct.style.display = "flex";
+
+  const deferBtn = document.getElementById("btn-defer");
+  if (deferBtn) deferBtn.style.display = "inline-flex";
+
+  const multiBtn = document.getElementById("btn-confirm-multi");
+  if (multiBtn) {
+    multiBtn.style.display = isMulti ? "inline-flex" : "none";
+    multiBtn.disabled = true;
+  }
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function selectOption(idx) {
+  if (session.answered || !session.currentItem) return;
+  const isMulti = session.currentItem.q[5].length > 1;
+  if (isMulti) {
+    if (session.selectedIndices.has(idx)) {
+      session.selectedIndices.delete(idx);
+    } else {
+      session.selectedIndices.add(idx);
+    }
+    session.currentItem.shuffledOpts.forEach(function(_, i) {
+      const btn = document.getElementById("opt-" + i);
+      if (btn) btn.classList.toggle("selected", session.selectedIndices.has(i));
+    });
+    const multiBtn = document.getElementById("btn-confirm-multi");
+    if (multiBtn) multiBtn.disabled = session.selectedIndices.size === 0;
+  } else {
+    session.selectedIndices = new Set([idx]);
+    evaluateAnswer();
+  }
+}
+
+function confirmMultiAnswer() {
+  if (session.answered || session.selectedIndices.size === 0) return;
+  evaluateAnswer();
+}
+
+function deferQuestion() {
+  if (session.answered || !session.currentItem) return;
+  const q = session.currentItem.q;
+  session.deferredIds.add(q[0]);
+  session.queue.push(q);
+  showMsg(`Q${q[0]}を保留しました。セッションの最後に再出題されます。`, false);
+  loadNextQuestion();
+}
+
+async function evaluateAnswer() {
+  session.answered = true;
+  const item = session.currentItem;
+  const q = item.q;
+  const qid = String(q[0]);
+  const cid = String(q[2]);
+  const fid = String(q[1]);
+
+  if (session.deferredIds.has(q[0])) {
+    session.deferredIds.delete(q[0]);
+  }
+
+  let isCorrect = session.selectedIndices.size === item.mappedCorrectSet.size;
+  if (isCorrect) {
+    session.selectedIndices.forEach(function(i) {
+      if (!item.mappedCorrectSet.has(i)) isCorrect = false;
+    });
+  }
+
+  session.answeredCount++;
+  if (isCorrect) {
+    session.correctCount++;
+  } else {
+    if (session.wrongIds.indexOf(q[0]) === -1) session.wrongIds.push(q[0]);
+  }
+
+  // Update persistent stats
+  if (!appState.qStats[qid]) {
+    appState.qStats[qid] = { attempts: 0, correct: 0, streak: 0, isWeak: false, lastWrong: false };
+  }
+  const qs = appState.qStats[qid];
+  qs.attempts++;
+  if (isCorrect) {
+    qs.correct++;
+    qs.streak = (qs.streak || 0) + 1;
+    qs.lastWrong = false;
+    if (qs.isWeak && qs.streak >= 2) {
+      qs.isWeak = false;
+    }
+  } else {
+    qs.streak = 0;
+    qs.isWeak = true;
+    qs.lastWrong = true;
+  }
+
+  if (!appState.catStats[cid]) appState.catStats[cid] = { attempts: 0, correct: 0 };
+  appState.catStats[cid].attempts++;
+  if (isCorrect) appState.catStats[cid].correct++;
+
+  if (!appState.fileStats[fid]) appState.fileStats[fid] = { attempts: 0, correct: 0 };
+  appState.fileStats[fid].attempts++;
+  if (isCorrect) appState.fileStats[fid].correct++;
+
+  // Visual option states
+  item.shuffledOpts.forEach(function(_, i) {
+    const btn = document.getElementById("opt-" + i);
+    if (!btn) return;
+    btn.disabled = true;
+    const isRightOpt = item.mappedCorrectSet.has(i);
+    const isUserSel = session.selectedIndices.has(i);
+    if (isRightOpt) {
+      btn.classList.add("correct");
+    } else if (isUserSel) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  const preAct = document.getElementById("pre-answer-actions");
+  if (preAct) preAct.style.display = "none";
+
+  // Build explanation mapped to post-shuffle choices
+  const correctLabels = [];
+  item.shuffledOpts.forEach(function(o, i) {
+    if (item.mappedCorrectSet.has(i)) {
+      correctLabels.push(`${CIRCLED[i] || (i + 1)} ${o.txt}`);
+    }
+  });
+
+  const fb = document.getElementById("feedback-box");
+  const fbTitle = document.getElementById("feedback-title");
+  const fbExp = document.getElementById("feedback-exp");
+  if (fb) {
+    fb.className = "status-card feedback-box visible";
+    fb.setAttribute("data-status", isCorrect ? "ok" : "alert");
+  }
+  if (fbTitle) {
+    let statusNote = "";
+    if (!isCorrect) statusNote = "（弱点に登録されました）";
+    else if (qs.isWeak) statusNote = `（弱点解除まであと${2 - qs.streak}回連続正解）`;
+    else if (qs.streak === 2) statusNote = "（連続2回正解・弱点解除！）";
+    fbTitle.textContent = (isCorrect ? "正解！" : "不正解…") + statusNote;
+    fbTitle.style.color = isCorrect ? "var(--tertiary)" : "var(--error)";
+  }
+  if (fbExp) {
+    fbExp.textContent = `【現在の並び順での正解】\n${correctLabels.join("\n")}\n\n【解説】\n${q[6]}`;
+  }
+
+  const progTxt = document.getElementById("quiz-progress-text");
+  const progBar = document.getElementById("quiz-progress-bar");
+  const scoreLive = document.getElementById("quiz-score-live");
+  if (progTxt) progTxt.textContent = `解答 ${session.answeredCount} / 全 ${session.totalInitial}問`;
+  const pct = session.totalInitial > 0 ? Math.round((session.answeredCount / session.totalInitial) * 100) : 0;
+  if (progBar) progBar.style.width = pct + "%";
+  if (scoreLive) scoreLive.textContent = `正解 ${session.correctCount} / 解答 ${session.answeredCount}`;
+
+  await persistState();
+}
+
+function nextQuestion() {
+  loadNextQuestion();
+}
+
+async function finishSession() {
+  session.active = false;
+  const activeEl = document.getElementById("quiz-active");
+  const sumEl = document.getElementById("quiz-summary");
+  if (activeEl) activeEl.style.display = "none";
+  if (sumEl) sumEl.style.display = "block";
+
+  const acc = session.answeredCount > 0 ? Math.round((session.correctCount / session.answeredCount) * 100) : 0;
+  const scoreEl = document.getElementById("summary-score");
+  const detEl = document.getElementById("summary-detail");
+  const retryBtn = document.getElementById("btn-retry-wrong");
+
+  if (scoreEl) scoreEl.textContent = `${session.correctCount} / ${session.answeredCount}問正解（${acc}%）`;
+  if (detEl) detEl.textContent = `モード：${session.modeName} ・ 今回の誤答：${session.wrongIds.length}問`;
+  if (retryBtn) retryBtn.style.display = session.wrongIds.length > 0 ? "inline-flex" : "none";
+
+  if (session.answeredCount > 0) {
+    appState.history.push({
+      ts: new Date().toISOString(),
+      mode: session.modeName,
+      total: session.answeredCount,
+      correct: session.correctCount
+    });
+    if (appState.history.length > 50) appState.history = appState.history.slice(-50);
+    await persistState();
+  }
+}
+
+function retrySessionWrong() {
+  const list = RAW_QS.filter(function(q) { return session.wrongIds.indexOf(q[0]) !== -1; });
+  if (list.length === 0) return;
+  beginSession(shuffleArray(list), `前回の誤答復習（${list.length}問）`);
+}
+
+function startWrongReview() {
+  const list = RAW_QS.filter(function(q) {
+    const st = appState.qStats[String(q[0])];
+    return st && (st.isWeak || st.lastWrong);
+  });
+  if (list.length === 0) {
+    showMsg("現在復習が必要な誤答・弱点問題はありません。", false);
+    return;
+  }
+  beginSession(shuffleArray(list), `誤答・弱点復習（${list.length}問）`);
+}
+
+function reviewSingleQuestion(qid) {
+  const q = RAW_QS.find(function(item) { return item[0] === qid; });
+  if (!q) return;
+  beginSession([q], `個別復習（Q${qid}）`);
+}
+
+function renderStatsView() {
+  let totalAtt = 0;
+  let totalCor = 0;
+  let weakCnt = 0;
+  Object.keys(appState.qStats).forEach(function(k) {
+    const s = appState.qStats[k];
+    totalAtt += s.attempts || 0;
+    totalCor += s.correct || 0;
+    if (s.isWeak) weakCnt++;
+  });
+  const sAcc = document.getElementById("stats-kpi-acc");
+  const sTot = document.getElementById("stats-kpi-total");
+  const sWeak = document.getElementById("stats-kpi-weak");
+  const sSess = document.getElementById("stats-kpi-sessions");
+  if (sAcc) sAcc.textContent = totalAtt > 0 ? Math.round((totalCor / totalAtt) * 100) + "%" : "--%";
+  if (sTot) sTot.textContent = totalAtt > 0 ? `${totalCor}/${totalAtt}問正解` : "未演習";
+  if (sWeak) sWeak.textContent = `${weakCnt}問`;
+  if (sSess) sSess.textContent = `${appState.history.length}回`;
+
+  renderHistoryChart();
+  renderBreakdown("file-stats-list", FILES, appState.fileStats);
+  renderBreakdown("cat-stats-list", CATS, appState.catStats);
+  renderWrongList();
+}
+
+function renderHistoryChart() {
+  const wrap = document.getElementById("history-chart");
+  if (!wrap) return;
+  const hist = appState.history.slice(-12);
+  if (hist.length === 0) {
+    wrap.innerHTML = `<p class="section-sub" style="padding:var(--space-md) 0;">まだ完了した演習セッションがありません。演習を1回完了すると正答率の推移グラフが表示されます。</p>`;
+    return;
+  }
+  const w = 560;
+  const h = 190;
+  const padL = 38;
+  const padR = 16;
+  const padT = 18;
+  const padB = 30;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  const pts = hist.map(function(item, idx) {
+    const pct = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
+    const x = hist.length === 1 ? padL + plotW / 2 : padL + (idx / (hist.length - 1)) * plotW;
+    const y = padT + plotH - (pct / 100) * plotH;
+    return { x: x, y: y, pct: pct, idx: idx + 1 };
+  });
+
+  const polyline = pts.map(function(p) { return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(" ");
+  const y80 = padT + plotH * 0.2;
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="190" role="img" aria-label="学習履歴正答率推移グラフ">`;
+  // Target range >= 80%
+  svg += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${(y80 - padT).toFixed(1)}" fill="var(--tertiary)" fill-opacity="0.10" />`;
+  [0, 50, 80, 100].forEach(function(val) {
+    const y = padT + plotH - (val / 100) * plotH;
+    svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="${val === 80 ? 'var(--tertiary)' : 'var(--outline-variant)'}" stroke-dasharray="${val === 80 ? '4 4' : 'none'}" stroke-width="1" />`;
+    svg += `<text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">${val}%</text>`;
+  });
+  if (pts.length > 1) {
+    svg += `<polyline fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyline}" />`;
+  }
+  pts.forEach(function(p) {
+    svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5" />`;
+    svg += `<text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">${p.pct}%</text>`;
+    svg += `<text x="${p.x.toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">#${p.idx}</text>`;
+  });
+  svg += `</svg>`;
+  wrap.innerHTML = svg;
+}
+
+function renderBreakdown(elId, labels, store) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.innerHTML = labels.map(function(name, idx) {
+    const s = store[String(idx)];
+    const att = s ? s.attempts : 0;
+    const cor = s ? s.correct : 0;
+    const pct = att > 0 ? Math.round((cor / att) * 100) : 0;
+    const cls = att === 0 ? "" : pct >= 80 ? "ok" : pct >= 60 ? "warn" : "alert";
+    const rightTxt = att > 0 ? `${pct}% (${cor}/${att})` : "未演習";
+    return `<div class="bar-row">
+      <div class="bar-label-line"><span>${name}</span><span>${rightTxt}</span></div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${att > 0 ? pct : 0}%"></div></div>
+    </div>`;
+  }).join("");
+}
+
+function renderWrongList() {
+  const el = document.getElementById("wrong-list");
+  if (!el) return;
+  const wrongQs = RAW_QS.filter(function(q) {
+    const st = appState.qStats[String(q[0])];
+    return st && (st.isWeak || st.lastWrong);
+  });
+  if (wrongQs.length === 0) {
+    el.innerHTML = `<p class="section-sub">現在、弱点・直近誤答の問題はありません。</p>`;
+    return;
+  }
+  let html = wrongQs.slice(0, 30).map(function(q) {
+    const st = appState.qStats[String(q[0])];
+    return `<div class="wrong-item">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+        <span class="chip" data-status="alert">Q${q[0]} ・ 連続正解 ${st.streak || 0}/2</span>
+        <span class="kpi-label">${FILES[q[1]]} / ${CATS[q[2]]}</span>
+      </div>
+      <div style="font-size:0.875rem; font-weight:600;">${escapeHtml(q[3].slice(0, 90))}${q[3].length > 90 ? "…" : ""}</div>
+      <div>
+        <button type="button" class="btn-mini" onclick="reviewSingleQuestion(${q[0]})">この問題を復習</button>
+      </div>
+    </div>`;
+  }).join("");
+  if (wrongQs.length > 30) {
+    html += `<p class="section-sub" style="margin-top:var(--space-sm); margin-bottom:0;">全${wrongQs.length}問のうち先頭30問を表示しています。「誤答・弱点をまとめて復習」から全問演習できます。</p>`;
+  }
+  el.innerHTML = html;
+}
+
+function exportBackup() {
+  const jsonStr = JSON.stringify(appState, null, 2);
+  const fname = `chozaigaku_backup_${new Date().toISOString().slice(0, 10)}.txt`;
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === "function") {
+    window.notebookAppApi.triggerFileDownload({
+      content: jsonStr,
+      contentType: "text/plain",
+      encoding: "UTF-8",
+      filename: fname
+    });
+    showMsg("バックアップファイルをダウンロードしました。", false);
+  } else {
+    const box = document.getElementById("import-box");
+    const area = document.getElementById("import-json-input");
+    if (box) box.style.display = "block";
+    if (area) area.value = jsonStr;
+    showMsg("テキストボックスにバックアップJSONを出力しました。", false);
+  }
+}
+
+function toggleImportBox() {
+  const box = document.getElementById("import-box");
+  if (!box) return;
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function handleImportFile(evt) {
+  const file = evt.target.files && evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const area = document.getElementById("import-json-input");
+    if (area) area.value = String(e.target.result || "");
+  };
+  reader.readAsText(file);
+}
+
+async function importBackup() {
+  const area = document.getElementById("import-json-input");
+  if (!area || !area.value.trim()) {
+    showMsg("復元するJSONデータを入力またはファイル選択してください。", true);
+    return;
+  }
+  try {
+    const parsed = JSON.parse(area.value.trim());
+    if (!parsed || typeof parsed !== "object" || !parsed.qStats) {
+      showMsg("JSON形式が正しくありません（qStatsが見つかりません）。", true);
+      return;
+    }
+    appState = {
+      history: Array.isArray(parsed.history) ? parsed.history : [],
+      qStats: parsed.qStats || {},
+      catStats: parsed.catStats || {},
+      fileStats: parsed.fileStats || {}
+    };
+    await persistState();
+    renderHomeKPIs();
+    renderStatsView();
+    showMsg("バックアップデータを復元しました。", false);
+  } catch (err) {
+    showMsg("JSONの解析に失敗しました。データを確認してください。", true);
+  }
+}
+
+async function resetAllData(btn) {
+  if (btn.dataset.armed !== "true") {
+    btn.dataset.armed = "true";
+    btn.textContent = "もう一度押すと全消去";
+    setTimeout(function() {
+      if (btn.dataset.armed === "true") {
+        btn.dataset.armed = "false";
+        btn.textContent = "履歴リセット";
+      }
+    }, 4000);
+    return;
+  }
+  btn.dataset.armed = "false";
+  btn.textContent = "履歴リセット";
+  appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  await persistState();
+  renderHomeKPIs();
+  renderStatsView();
+  showMsg("学習履歴と弱点データを初期化しました。", false);
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === "function") {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === "object") {
+        appState = {
+          history: Array.isArray(saved.history) ? saved.history : [],
+          qStats: saved.qStats || {},
+          catStats: saved.catStats || {},
+          fileStats: saved.fileStats || {}
+        };
+      }
+    }
+  } catch (err) {
+    console.warn("Load state warning:", err);
+  }
+  renderFilterChips();
+  renderHomeKPIs();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === "function") {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", initApp);
+</script>
+</body>
+</html>
